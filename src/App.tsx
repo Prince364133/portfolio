@@ -16,8 +16,11 @@ export const App: React.FC = () => {
 
   // Helper to parse hash route (e.g., #/company/saavik, #/project/kridaz, #/about)
   const parseHashRoute = () => {
-    const hash = window.location.hash.replace('#/', '').replace('#', '');
-    if (!hash) return;
+    const hash = window.location.hash.replace('#/', '').replace('#', '').trim();
+    if (!hash) {
+      setActiveTab('overview');
+      return;
+    }
 
     if (hash.startsWith('company/')) {
       const companyId = hash.replace('company/', '');
@@ -29,6 +32,8 @@ export const App: React.FC = () => {
       setActiveTab('project');
     } else if (['overview', 'about', 'corporate', 'ventures', 'projects'].includes(hash)) {
       setActiveTab(hash as MainTab);
+    } else {
+      setActiveTab('overview');
     }
   };
 
