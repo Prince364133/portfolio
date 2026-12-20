@@ -1,0 +1,156 @@
+/* Prince Kumar portfolio refinements layered cleanly over template.css */
+
+.hello b[lang='hi'] {
+  font-family: 'Noto Sans Devanagari', 'Haffer XH SemiMono', sans-serif;
+  font-weight: 700;
+}
+
+/* Keep large display name cleanly behind portrait & clear of hero-left on 1440px+ */
+.hero .name {
+  top: 132px;
+  font-size: min(360px, calc((100vw - 56px) / 3.25));
+  opacity: 0.92;
+}
+
+@media (max-width: 1000px) {
+  .hero .name {
+    top: 120px;
+    font-size: clamp(72px, 21vw, 180px);
+  }
+}
+
+/* Ensure crisp contrast on bottom-left hero copy over background typography */
+.hero-left {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(10, 7, 5, 0.78) 0%, rgba(10, 7, 5, 0.48) 70%, rgba(10, 7, 5, 0) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  left: 20px;
+  bottom: 36px;
+}
+
+@media (max-width: 1000px) {
+  .hero-left {
+    left: auto;
+    bottom: auto;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, transparent, rgba(var(--bgc), 0.9) 38%);
+    margin: auto -16px -40px;
+    padding: 56px 16px 56px;
+  }
+}
+
+/* Worked-with monochrome SVG wordmark styling */
+.wk-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 6px 2px;
+  transition: color 0.25s ease;
+}
+
+.wk-logo-pill svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.wk-logo-pill:hover {
+  color: #ffffff;
+}
+
+/* Hero portrait height & crispness */
+.hero .portrait {
+  height: 70%;
+  max-height: 640px;
+}
+
+@media (max-width: 1000px) {
+  .hero .portrait {
+    height: 58%;
+    bottom: 115px;
+  }
+}
+
+/* Ensure case study sections in .is-full are always visible */
+main.has-sv.is-full .nx-sec.sv {
+  display: block;
+}
+
+/* Resume modal / view styling */
+.resume-sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 32px 60px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.resume-box {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.resume-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--accent);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.resume-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-chips span {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--t2);
+}
+
+@media print {
+  .top,
+  .dock,
+  .toc,
+  .ft,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .resume-sheet,
+  .resume-box {
+    border-color: #cccccc !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

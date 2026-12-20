@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140a18"/>
+      <stop offset="100%" stop-color="#08060c"/>
+    </linearGradient>
+    <radialGradient id="gl" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e879f9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="500" fill="url(#bg)"/>
+  <rect width="960" height="500" fill="url(#gl)"/>
+  
+        <rect x="64" y="48" width="832" height="404" rx="22" fill="#0d0b0a" stroke="rgba(255,255,255,0.14)"/>
+        <text x="96" y="102" fill="#e879f9" font-family="monospace" font-size="12" letter-spacing="1.5">CREATOR OS · AI AUTOMATION</text>
+        <text x="96" y="146" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="34">Hubsnap OS</text>
+        <text x="96" y="178" fill="rgba(255,255,255,0.68)" font-family="system-ui,sans-serif" font-size="15">Chained Gemini prompts, TTS &amp; scheduling</text>
+        <line x1="220" y1="295" x2="740" y2="295" stroke="#e879f9" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+        <rect x="96" y="240" width="210" height="110" rx="16" fill="rgba(255,255,255,0.06)" stroke="#e879f9" stroke-opacity="0.5"/>
+        <text x="118" y="274" fill="#e879f9" font-family="monospace" font-size="11">STEP 01</text>
+        <text x="118" y="302" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="18">Script Gen</text>
+        <text x="118" y="328" fill="rgba(255,255,255,0.65)" font-family="monospace" font-size="12">Gemini JSON</text>
+        <rect x="375" y="240" width="210" height="110" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+        <text x="397" y="274" fill="#e879f9" font-family="monospace" font-size="11">STEP 02</text>
+        <text x="397" y="302" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="18">Voice &amp; Art</text>
+        <text x="397" y="328" fill="rgba(255,255,255,0.65)" font-family="monospace" font-size="12">TTS + Img</text>
+        <rect x="654" y="240" width="210" height="110" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+        <text x="676" y="274" fill="#e879f9" font-family="monospace" font-size="11">STEP 03</text>
+        <text x="676" y="302" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="18">Publish</text>
+        <text x="676" y="328" fill="rgba(255,255,255,0.65)" font-family="monospace" font-size="12">Cost Guard</text>
+        
+</svg>
