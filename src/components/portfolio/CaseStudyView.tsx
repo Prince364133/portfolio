@@ -126,9 +126,6 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
                 </div>
               ))}
             </dl>
-            <figure className="nx-ph">
-              <img alt={study.title} className="lz ld" loading="eager" src={`${base}${study.cardImage}`} />
-            </figure>
           </div>
         </header>
 
@@ -178,12 +175,12 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
               )}
 
               {sec.cards && (
-                <div className="sv-grid" style={{ marginTop: sec.stats ? '36px' : undefined }}>
-                  {sec.cards.map((card) => (
-                    <figure className="kb-wide rv" key={card.caption}>
-                      <img alt={card.caption} className="lz ld" loading="lazy" src={`${base}${card.image}`} />
-                      <figcaption>{card.caption}</figcaption>
-                    </figure>
+                <div className="sv-grid sv-notes-grid" style={{ marginTop: sec.stats ? '36px' : undefined }}>
+                  {sec.cards.map((card, cIdx) => (
+                    <div className="kb-wide kb-note-card rv" key={card.caption}>
+                      <span className="kb-note-idx">{String(cIdx + 1).padStart(2, '0')}</span>
+                      <p>{card.caption}</p>
+                    </div>
                   ))}
                 </div>
               )}
@@ -211,9 +208,9 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
               </h2>
             </div>
             <div className="wp-grid">
-              {related.map((rel) => (
+              {related.map((rel, idx) => (
                 <a
-                  className="wp-c"
+                  className="wp-c wp-c-clean"
                   href={`#/${rel.slug}`}
                   key={rel.slug}
                   onClick={(e) => {
@@ -221,16 +218,23 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
                     onNavigate(`#/${rel.slug}`);
                   }}
                 >
-                  <figure>
-                    <img alt={rel.title} className="lz ld" loading="lazy" src={`${base}${rel.cardImage}`} />
-                  </figure>
-                  <div className="m">
-                    <div>
-                      <span className="k">{rel.kicker}</span>
-                      <h3>{rel.title}</h3>
-                      <p>{rel.cardDesc}</p>
-                    </div>
+                  <div className="wp-c-top">
+                    <span className="k">
+                      {String(idx + 1).padStart(2, '0')} · {rel.kicker}
+                    </span>
                     <i aria-hidden="true">↗</i>
+                  </div>
+                  <div className="wp-c-body">
+                    <h3>{rel.title}</h3>
+                    <p>{rel.cardDesc}</p>
+                  </div>
+                  <div className="wp-c-foot">
+                    {rel.meta?.[0] && <span className="wp-badge">{rel.meta[0].value}</span>}
+                    <div className="wp-tags">
+                      {rel.techStack.slice(0, 3).map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
                   </div>
                 </a>
               ))}

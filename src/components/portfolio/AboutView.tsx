@@ -121,12 +121,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
   }, []);
 
   const scrubWords = ap.scrubText.split(' ');
-  const bentoItems = [
-    { cls: 'bt-main', src: `${base}media/prince-portrait.webp`, alt: 'Prince Kumar portrait' },
-    { cls: 'bt-pup', src: `${base}media/card-kridaz.svg`, alt: 'Kridaz.com platform' },
-    { cls: 'bt-a', src: `${base}media/card-hubsnap.svg`, alt: 'Hubsnap Creator OS' },
-    { cls: 'bt-b', src: `${base}media/card-ims.svg`, alt: 'IMS 40+ enterprise modules' },
-    { cls: 'bt-d', src: `${base}media/card-ea.svg`, alt: 'EA Overseas portal' },
+  const bentoHighlights = [
+    { cls: 'bt-pup', label: '01 · Sports Tech', value: 'Kridaz.com', sub: 'Turborepo · SSR · RBAC' },
+    { cls: 'bt-a', label: '02 · AI Creator OS', value: 'Hubsnap', sub: 'Gemini 2.5 · Auto Video' },
+    { cls: 'bt-b', label: '03 · Enterprise Suite', value: '40+ Modules', sub: 'HRMS · Billing · BI' },
+    { cls: 'bt-d', label: '04 · Zero to One', value: '30 Days', sub: 'EA Overseas v1 Launch' },
   ];
 
   return (
@@ -151,11 +150,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
                           <img alt="" className="lz ld" loading="lazy" src={`${base}media/prince-portrait.webp`} style={{ objectPosition: '50% 15%' }} />
                         </span>
                       )}
-                      {idx === 12 && (
-                        <span className="abs-p">
-                          <img alt="" className="lz ld" loading="lazy" src={`${base}media/card-hubsnap.svg`} />
-                        </span>
-                      )}
                     </React.Fragment>
                   ))}
                 </p>
@@ -164,16 +158,16 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
           </div>
 
           <div className="wrap abh-img">
-            <div className="ab9-bento">
-              {bentoItems.map((b) => (
-                <figure className={b.cls} key={b.cls}>
-                  <img alt={b.alt} className="lz ld" loading="eager" src={b.src} />
-                </figure>
-              ))}
-              {bentoItems.map((b) => (
-                <figure aria-hidden="true" className={b.cls} key={`dup-${b.cls}`}>
-                  <img alt="" className="lz ld" loading="eager" src={b.src} />
-                </figure>
+            <div className="ab9-bento ab9-bento-clean">
+              <figure className="bt-main">
+                <img alt="Prince Kumar portrait" className="lz ld" loading="eager" src={`${base}media/prince-portrait.webp`} />
+              </figure>
+              {bentoHighlights.map((h) => (
+                <div className={`${h.cls} ab9-stat-tile`} key={h.cls}>
+                  <span className="t-k">{h.label}</span>
+                  <strong>{h.value}</strong>
+                  <span className="t-s">{h.sub}</span>
+                </div>
               ))}
             </div>
           </div>

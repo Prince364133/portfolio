@@ -14,12 +14,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const runRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const peekRef = useRef<HTMLDivElement>(null);
 
   const [greetingIdx, setGreetingIdx] = useState(0);
   const [greetingText, setGreetingText] = useState(princeProfile.greetings[0].text);
-  const [peekSrc, setPeekSrc] = useState<string>('');
-  const [peekOn, setPeekOn] = useState(false);
 
   const base = import.meta.env.BASE_URL;
   const portraitUrl = `${base}media/prince-portrait.webp`;
@@ -196,36 +193,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       window.removeEventListener('resize', onResize);
     };
   }, []);
-
-  // Practice row hover floating thumbnail (.lp-peek)
-  useEffect(() => {
-    if (!window.matchMedia('(hover:hover) and (min-width:1001px)').matches) return;
-    let x = 0;
-    let y = 0;
-    let cx = 0;
-    let cy = 0;
-
-    const onMove = (e: MouseEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!peekOn) {
-        cx = x;
-        cy = y;
-      }
-    };
-    const id = window.setInterval(() => {
-      if (!peekOn || !peekRef.current) return;
-      cx += (x - cx) * 0.2;
-      cy += (y - cy) * 0.2;
-      peekRef.current.style.transform = `translate3d(${cx + 24}px,${cy - peekRef.current.offsetHeight / 2}px,0)`;
-    }, 16);
-
-    window.addEventListener('mousemove', onMove);
-    return () => {
-      window.clearInterval(id);
-      window.removeEventListener('mousemove', onMove);
-    };
-  }, [peekOn]);
 
   const handleLink = (e: React.MouseEvent, hash: string) => {
     e.preventDefault();
@@ -404,11 +371,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 key={item.slug}
                 style={{ cursor: 'pointer' }}
                 onClick={() => onNavigate(`#/${item.slug}`)}
-                onMouseEnter={() => {
-                  setPeekSrc(`${base}${item.hoverImage}`);
-                  setPeekOn(true);
-                }}
-                onMouseLeave={() => setPeekOn(false)}
               >
                 <div className="rv lp-l">
                   <span className="no">{item.num}</span>
@@ -434,17 +396,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Floating Hover Peek */}
-      <div
-        aria-hidden="true"
-        className={`lp-peek${peekOn ? ' on' : ''}`}
-        ref={peekRef}
-        style={{ aspectRatio: '16/9' }}
-      >
-        {peekSrc && <img alt="" decoding="async" src={peekSrc} />}
-      </div>
-
-      {/* SELECTED WORK (PINNED HORIZONTAL TRACK) */}
+      {/* SELECTED WORK (BANNER-FREE EDITORIAL CARDS) */}
       <section className="wkpin" id="work" ref={workSecRef} style={{ paddingTop: '30px' }}>
         <div className="wrap">
           <div className="wkp-run" ref={runRef}>
@@ -467,27 +419,32 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
               <div className="wkp-track" ref={trackRef}>
                 <div className="wk7">
-                  {featuredWork.map((item) => (
+                  {featuredWork.map((item, idx) => (
                     <a
-                      className="wk7-c rv"
+                      className="wk7-c wk-no-banner rv"
                       href={`#/${item.slug}`}
                       key={item.slug}
                       onClick={(e) => handleLink(e, `#/${item.slug}`)}
                     >
-                      <figure>
-                        <img
-                          alt={item.title}
-                          className="lz ld"
-                          loading="lazy"
-                          src={`${base}${item.cardImage}`}
-                        />
-                      </figure>
-                      <div className="m">
-                        <div>
-                          <h3>{item.title}</h3>
-                          <p>{item.cardDesc}</p>
-                        </div>
+                      <div className="wk-card-top">
+                        <span className="wk-kicker">
+                          {String(idx + 1).padStart(2, '0')} · {item.kicker}
+                        </span>
                         <i aria-hidden="true">↗</i>
+                      </div>
+                      <div className="wk-card-body">
+                        <h3>{item.title}</h3>
+                        <p>{item.cardDesc}</p>
+                      </div>
+                      <div className="wk-card-foot">
+                        {item.meta?.[0] && (
+                          <span className="wk-meta-pill">{item.meta[0].value}</span>
+                        )}
+                        <div className="wk-tech-row">
+                          {item.techStack.slice(0, 3).map((tech) => (
+                            <span key={tech}>{tech}</span>
+                          ))}
+                        </div>
                       </div>
                     </a>
                   ))}
@@ -537,15 +494,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
                 <div className="rv">
                   <p className="desc">{init.desc}</p>
-                  <div className="shots">
+                  <div className="init-metrics">
                     {init.shots.map((sh) => (
-                      <div className="shot" key={sh.alt}>
-                        <img
-                          alt={sh.alt}
-                          className="lz ld"
-                          loading="lazy"
-                          src={`${base}${sh.src}`}
-                        />
+                      <div className="init-metric-card" key={sh.alt}>
+                        <span className="dot" aria-hidden="true" />
+                        <span>{sh.alt}</span>
                       </div>
                     ))}
                   </div>

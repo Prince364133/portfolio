@@ -12,7 +12,6 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
   const pageRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('case');
 
-  const base = import.meta.env.BASE_URL;
   const caseList = caseStudies.filter((c) => c.tabCategory === 'case');
   const practiceList = caseStudies.filter((c) => c.tabCategory === 'practice');
 
@@ -93,9 +92,9 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
           {activeTab === 'case' && (
             <div className="wp-panel" role="tabpanel">
               <div className="wp-grid">
-                {caseList.map((c) => (
+                {caseList.map((c, idx) => (
                   <a
-                    className="wp-c"
+                    className="wp-c wp-c-clean"
                     href={`#/${c.slug}`}
                     key={c.slug}
                     onClick={(e) => {
@@ -103,16 +102,23 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
                       onNavigate(`#/${c.slug}`);
                     }}
                   >
-                    <figure>
-                      <img alt={c.title} className="lz ld" loading="lazy" src={`${base}${c.cardImage}`} />
-                    </figure>
-                    <div className="m">
-                      <div>
-                        <span className="k">{c.kicker}</span>
-                        <h3>{c.title}</h3>
-                        <p>{c.cardDesc}</p>
-                      </div>
+                    <div className="wp-c-top">
+                      <span className="k">
+                        {String(idx + 1).padStart(2, '0')} · {c.kicker}
+                      </span>
                       <i aria-hidden="true">↗</i>
+                    </div>
+                    <div className="wp-c-body">
+                      <h3>{c.title}</h3>
+                      <p>{c.cardDesc}</p>
+                    </div>
+                    <div className="wp-c-foot">
+                      {c.meta?.[0] && <span className="wp-badge">{c.meta[0].value}</span>}
+                      <div className="wp-tags">
+                        {c.techStack.slice(0, 3).map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
                     </div>
                   </a>
                 ))}
@@ -123,9 +129,9 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
           {activeTab === 'practice' && (
             <div className="wp-panel" role="tabpanel">
               <div className="wp-grid">
-                {practiceList.map((c) => (
+                {practiceList.map((c, idx) => (
                   <a
-                    className="wp-c"
+                    className="wp-c wp-c-clean"
                     href={`#/${c.slug}`}
                     key={c.slug}
                     onClick={(e) => {
@@ -133,16 +139,23 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
                       onNavigate(`#/${c.slug}`);
                     }}
                   >
-                    <figure>
-                      <img alt={c.title} className="lz ld" loading="lazy" src={`${base}${c.cardImage}`} />
-                    </figure>
-                    <div className="m">
-                      <div>
-                        <span className="k">{c.kicker}</span>
-                        <h3>{c.title}</h3>
-                        <p>{c.cardDesc}</p>
-                      </div>
+                    <div className="wp-c-top">
+                      <span className="k">
+                        {String(idx + 1).padStart(2, '0')} · {c.kicker}
+                      </span>
                       <i aria-hidden="true">↗</i>
+                    </div>
+                    <div className="wp-c-body">
+                      <h3>{c.title}</h3>
+                      <p>{c.cardDesc}</p>
+                    </div>
+                    <div className="wp-c-foot">
+                      {c.meta?.[0] && <span className="wp-badge">{c.meta[0].value}</span>}
+                      <div className="wp-tags">
+                        {c.techStack.slice(0, 3).map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
                     </div>
                   </a>
                 ))}
@@ -153,19 +166,17 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
           {activeTab === 'systems' && (
             <div className="wp-panel" role="tabpanel">
               <div className="wp-grid">
-                {systemsCatalog.map((sys) => (
-                  <div className="wp-c" key={sys.id}>
-                    <figure>
-                      <img alt={sys.title} className="lz ld" loading="lazy" src={`${base}${sys.image}`} />
-                    </figure>
-                    <div className="m">
-                      <div>
-                        <span className="k">
-                          {sys.kicker} · {sys.status}
-                        </span>
-                        <h3>{sys.title}</h3>
-                        <p>{sys.desc}</p>
-                      </div>
+                {systemsCatalog.map((sys, idx) => (
+                  <div className="wp-c wp-c-clean wp-c-static" key={sys.id}>
+                    <div className="wp-c-top">
+                      <span className="k">
+                        {String(idx + 1).padStart(2, '0')} · {sys.kicker}
+                      </span>
+                      <span className="wp-status">{sys.status}</span>
+                    </div>
+                    <div className="wp-c-body">
+                      <h3>{sys.title}</h3>
+                      <p>{sys.desc}</p>
                     </div>
                   </div>
                 ))}
