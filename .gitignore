@@ -32,3 +32,7 @@ scratch/
 # Cloudflare / Wrangler
 .wrangler/
 .dev.vars
+
+# Local HTML reference template
+Mohith Surendran - Wall of Portfolios.html
+Mohith Surendran - Wall of Portfolios_files/
