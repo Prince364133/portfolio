@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # Scratch & Temporary
 scratch/
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
