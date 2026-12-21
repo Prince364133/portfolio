@@ -14,7 +14,7 @@ export const executiveProfile: ExecutiveProfile = {
     name: "Prince Kumar",
     location: "Delhi, India",
     phone: "+91-6205170591",
-    email: "monsterprince3633@gmail.com",
+    email: "princegupta3641@gmail.com",
     linkedin: "https://linkedin.com/in/prince-kumar-055950398",
     github: "https://github.com/Prince364133",
     website: "https://princegupta.web.app",
