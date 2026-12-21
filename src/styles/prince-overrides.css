@@ -188,11 +188,17 @@ main {
   }
 }
 
-/* Ensure subtle translucent top bar backdrop so scrolled text behind P. / Menu stays crisp */
-nav.top {
-  background: linear-gradient(180deg, rgba(10, 7, 5, 0.88) 0%, rgba(10, 7, 5, 0.55) 70%, rgba(10, 7, 5, 0) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* Keep top bar completely transparent with zero blur/gradient header line */
+nav.top,
+nav.top::before,
+nav.top::after {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+nav.top::before {
+  display: none !important;
 }
 
 /* =========================================================================
