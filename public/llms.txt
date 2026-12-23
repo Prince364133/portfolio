@@ -9,7 +9,15 @@
 - [Resume](https://prince-portfolio.simplicion-com.workers.dev/resume): Executive CV & full technology stack
 - [Contact](https://prince-portfolio.simplicion-com.workers.dev/contact): Direct Email & WhatsApp engagement channels
 - [Services Spec (Markdown)](https://prince-portfolio.simplicion-com.workers.dev/services.md)
+- [Engagement Models & Pricing](https://prince-portfolio.simplicion-com.workers.dev/pricing.md)
+- [AI Catalog JSON](https://prince-portfolio.simplicion-com.workers.dev/.well-known/ai-catalog.json)
 - [Full Site Context](https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt)
+
+## Architecture Guides, Comparisons & Role Profiles
+- [30-Day Zero-to-One SaaS & AI Architecture Checklist](https://prince-portfolio.simplicion-com.workers.dev/guides/zero-to-one-saas-ai-architecture-checklist)
+- [Fractional Head of Engineering vs Dev Agency](https://prince-portfolio.simplicion-com.workers.dev/compare/fractional-head-of-engineering-vs-dev-agency)
+- [AI & n8n Automation Engineer (India / Remote)](https://prince-portfolio.simplicion-com.workers.dev/roles/ai-automation-engineer-india)
+- [Full-Stack Next.js & TypeScript Systems Architect](https://prince-portfolio.simplicion-com.workers.dev/roles/full-stack-nextjs-architect-india)
 
 ## Architecture Services & Tools
 - [AI & n8n Workflow Automation](https://prince-portfolio.simplicion-com.workers.dev/services/ai-workflow-automation)

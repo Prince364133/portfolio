@@ -1,5 +1,10 @@
 import { caseStudies } from '../data/princePortfolioData';
-import { princeServicePages } from '../data/seoServicesData';
+import {
+  princeArchitectureGuide,
+  princeComparisonPage,
+  princeRolePages,
+  princeServicePages,
+} from '../data/seoServicesData';
 
 export function getBasePrefix(): string {
   const base = import.meta.env.BASE_URL || '/';
@@ -40,6 +45,12 @@ export function normalizeRouteTarget(target: string): string {
   if (path.startsWith('/services/')) {
     const slug = path.slice('/services/'.length).toLowerCase();
     if (princeServicePages.some((s) => s.slug === slug)) return `/services/${slug}`;
+  }
+  if (path === `/guides/${princeArchitectureGuide.slug}`) return path;
+  if (path === `/compare/${princeComparisonPage.slug}`) return path;
+  if (path.startsWith('/roles/')) {
+    const slug = path.slice('/roles/'.length).toLowerCase();
+    if (princeRolePages.some((r) => r.slug === slug)) return `/roles/${slug}`;
   }
   if (path === '/tools/ai-mvp-roi-estimator') return path;
 

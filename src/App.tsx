@@ -8,10 +8,16 @@ import { CaseStudyView } from './components/portfolio/CaseStudyView';
 import { ResumeView } from './components/portfolio/ResumeView';
 import { ServiceView } from './components/portfolio/ServiceView';
 import { PrinceToolView } from './components/portfolio/PrinceToolView';
+import { PrinceGuideCompareView } from './components/portfolio/PrinceGuideCompareView';
 import { Footer } from './components/portfolio/Footer';
 import { Dock } from './components/portfolio/Dock';
 import { caseStudies } from './data/princePortfolioData';
-import { princeServicePages } from './data/seoServicesData';
+import {
+  princeArchitectureGuide,
+  princeComparisonPage,
+  princeRolePages,
+  princeServicePages,
+} from './data/seoServicesData';
 import { normalizeRouteTarget, withBase } from './utils/routing';
 import { applyPrinceSeo } from './utils/seoHead';
 import { captureUtmParams, trackEvent } from './utils/analytics';
@@ -109,6 +115,9 @@ export const App: React.FC = () => {
   const activeCaseStudy = caseStudies.find((c) => `/work/${c.slug}` === currentRoute);
   const activeService = princeServicePages.find((s) => `/services/${s.slug}` === currentRoute);
   const isTool = currentRoute === '/tools/ai-mvp-roi-estimator';
+  const isGuide = currentRoute === `/guides/${princeArchitectureGuide.slug}`;
+  const isCompare = currentRoute === `/compare/${princeComparisonPage.slug}`;
+  const activeRole = princeRolePages.find((r) => `/roles/${r.slug}` === currentRoute);
 
   return (
     <>
@@ -124,6 +133,20 @@ export const App: React.FC = () => {
         <ServiceView slug={activeService.slug} withBase={withBase} onNavigate={navigate} />
       )}
       {isTool && <PrinceToolView withBase={withBase} onNavigate={navigate} />}
+      {isGuide && (
+        <PrinceGuideCompareView mode="guide" withBase={withBase} onNavigate={navigate} />
+      )}
+      {isCompare && (
+        <PrinceGuideCompareView mode="compare" withBase={withBase} onNavigate={navigate} />
+      )}
+      {activeRole && (
+        <PrinceGuideCompareView
+          mode="role"
+          roleSlug={activeRole.slug}
+          withBase={withBase}
+          onNavigate={navigate}
+        />
+      )}
 
       <Footer onNavigate={navigate} />
       <Dock currentView={currentViewKey} onNavigate={navigate} />

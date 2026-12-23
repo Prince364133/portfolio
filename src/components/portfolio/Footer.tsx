@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { princeProfile, caseStudies } from '../../data/princePortfolioData';
-import { princeServicePages } from '../../data/seoServicesData';
+import {
+  princeArchitectureGuide,
+  princeComparisonPage,
+  princeRolePages,
+  princeServicePages,
+} from '../../data/seoServicesData';
 import { withBase } from '../../utils/routing';
 
 interface FooterProps {
@@ -101,9 +106,65 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           Hiring for full-stack engineering, AI automation architecture, or have a product to build from zero to launch? Tell me what you&apos;re working on and we&apos;ll take it from there.
         </p>
 
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '14px',
+            margin: '32px 0 0',
+            textAlign: 'left',
+          }}
+        >
+          <div
+            style={{
+              padding: '16px 18px',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'rgba(255,255,255,0.025)',
+            }}
+          >
+            <span className="tagm" style={{ color: 'var(--accent)', display: 'block', marginBottom: '6px' }}>
+              100% IP &amp; Repo Ownership
+            </span>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--t2)', lineHeight: 1.5 }}>
+              You own the repository, TypeScript codebase, infrastructure credentials, and CI/CD pipelines from day one.
+            </p>
+          </div>
+          <div
+            style={{
+              padding: '16px 18px',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'rgba(255,255,255,0.025)',
+            }}
+          >
+            <span className="tagm" style={{ color: 'var(--accent)', display: 'block', marginBottom: '6px' }}>
+              How Fast Can v1 Launch?
+            </span>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--t2)', lineHeight: 1.5 }}>
+              Focused AI workflow automations ship in 1–3 weeks; scoped full-stack v1 MVPs ship in 30 days.
+            </p>
+          </div>
+          <div
+            style={{
+              padding: '16px 18px',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'rgba(255,255,255,0.025)',
+            }}
+          >
+            <span className="tagm" style={{ color: 'var(--accent)', display: 'block', marginBottom: '6px' }}>
+              Direct Architect Execution
+            </span>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--t2)', lineHeight: 1.5 }}>
+              No hand-off to junior tiers — schema, core workflows, and team code audits are led directly.
+            </p>
+          </div>
+        </div>
+
         <div className="ft-seo-hub">
           <div className="ft-seo-col">
-            <span className="tagm">Services &amp; Architecture</span>
+            <span className="tagm">Services, Guides &amp; Target Roles</span>
             <div className="ft-seo-links">
               {princeServicePages.map((s) => (
                 <a
@@ -115,6 +176,36 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   }}
                 >
                   {s.h1}
+                </a>
+              ))}
+              <a
+                href={withBase(`/guides/${princeArchitectureGuide.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/guides/${princeArchitectureGuide.slug}`);
+                }}
+              >
+                {princeArchitectureGuide.h1}
+              </a>
+              <a
+                href={withBase(`/compare/${princeComparisonPage.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/compare/${princeComparisonPage.slug}`);
+                }}
+              >
+                {princeComparisonPage.h1}
+              </a>
+              {princeRolePages.map((role) => (
+                <a
+                  href={withBase(`/roles/${role.slug}`)}
+                  key={role.slug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/roles/${role.slug}`);
+                  }}
+                >
+                  {role.h1}
                 </a>
               ))}
             </div>
@@ -143,6 +234,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               >
                 Free AI Workflow ROI &amp; MVP Scope Estimator ↗
               </a>
+              <a href={withBase('/pricing.md')}>Engagement Scopes &amp; Models (pricing.md) ↗</a>
             </div>
           </div>
         </div>
@@ -163,6 +255,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <span>© 2026 {princeProfile.fullName}</span>
           <span>
             Built with systems &amp; AI · <a href={withBase('/llms.txt')}>llms.txt</a> ·{' '}
+            <a href={withBase('/pricing.md')}>pricing.md</a> ·{' '}
             <a href={withBase('/sitemap.xml')}>sitemap.xml</a>
           </span>
         </div>

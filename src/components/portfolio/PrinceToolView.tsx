@@ -61,6 +61,38 @@ export const PrinceToolView: React.FC<PrinceToolViewProps> = ({ onNavigate, with
     };
   }, [manualHoursPerWeek, hourlyRateUsd, profile.automationFactor]);
 
+  const handleSaveBrief = () => {
+    const briefLines = [
+      `# AI Workflow ROI & 30-Day MVP Architecture Brief`,
+      `Generated via Prince Kumar (${princeProfile.website}/tools/ai-mvp-roi-estimator)`,
+      ``,
+      `- **Target System:** ${workflowType}`,
+      `- **Estimated Timeline:** ${profile.buildWeeks} to Version 1`,
+      `- **Manual Team Input:** ${manualHoursPerWeek} hrs/week @ $${hourlyRateUsd}/hr`,
+      `- **Weekly Hours Reclaimed:** ~${estimate.hoursSavedWeekly} hrs/week`,
+      `- **Monthly Hours Reclaimed:** ~${estimate.hoursSavedMonthly} hrs/month`,
+      `- **Estimated Monthly Ops Savings:** $${estimate.monthlySavingsUsd.toLocaleString()}`,
+      `- **Estimated Annual Leverage:** $${estimate.annualSavingsUsd.toLocaleString()}`,
+      ``,
+      `## Recommended Stack`,
+      ...profile.stack.map((tech) => `- ${tech}`),
+      ``,
+      `## Next Step`,
+      `- Book Architecture Scoping: ${princeProfile.email} / ${princeProfile.phone}`,
+    ].join('\n');
+
+    const blob = new Blob([briefLines], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'prince-kumar-ai-mvp-scope-brief.md';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    trackEvent('lead_magnet_downloaded', { tool: 'prince_estimator', workflowType });
+  };
+
   return (
     <main data-view="tool" id="workPage">
       <header className="pg ab4 rs-hero">
@@ -212,6 +244,9 @@ export const PrinceToolView: React.FC<PrinceToolViewProps> = ({ onNavigate, with
               >
                 Scope This Build With Prince ↗
               </a>
+              <button className="rs-btn-ghost" onClick={handleSaveBrief} type="button">
+                Save Brief (.md) ↓
+              </button>
               <a
                 className="rs-btn-ghost"
                 href={withBase(profile.referenceSlug)}

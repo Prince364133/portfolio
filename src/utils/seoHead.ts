@@ -1,5 +1,12 @@
 import { caseStudies, princeProfile } from '../data/princePortfolioData';
-import { PRINCE_SITE_URL, princeSeoRouteMeta, princeServicePages } from '../data/seoServicesData';
+import {
+  PRINCE_SITE_URL,
+  princeArchitectureGuide,
+  princeComparisonPage,
+  princeRolePages,
+  princeSeoRouteMeta,
+  princeServicePages,
+} from '../data/seoServicesData';
 
 export interface ResolvedPrinceSeo {
   title: string;
@@ -99,6 +106,76 @@ export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
                 { '@type': 'ListItem', position: 2, name: srv.h1, item: canonical },
+              ],
+            },
+          ],
+        },
+      };
+    }
+  }
+
+  if (clean === `/guides/${princeArchitectureGuide.slug}`) {
+    const canonical = `${PRINCE_SITE_URL}/guides/${princeArchitectureGuide.slug}`;
+    return {
+      title: princeArchitectureGuide.titleTag,
+      description: princeArchitectureGuide.metaDescription,
+      canonical,
+      ogType: 'article',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personNode,
+          {
+            '@type': 'TechArticle',
+            headline: princeArchitectureGuide.h1,
+            description: princeArchitectureGuide.metaDescription,
+            author: { '@id': `${PRINCE_SITE_URL}/#person` },
+            datePublished: '2026-12-23',
+            dateModified: princeArchitectureGuide.updatedDate,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Architecture Checklist', item: canonical },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (clean === `/compare/${princeComparisonPage.slug}`) {
+    const canonical = `${PRINCE_SITE_URL}/compare/${princeComparisonPage.slug}`;
+    return {
+      title: princeComparisonPage.titleTag,
+      description: princeComparisonPage.metaDescription,
+      canonical,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [personNode],
+      },
+    };
+  }
+
+  if (clean.startsWith('/roles/')) {
+    const slug = clean.replace('/roles/', '');
+    const role = princeRolePages.find((r) => r.slug === slug);
+    if (role) {
+      const canonical = `${PRINCE_SITE_URL}/roles/${role.slug}`;
+      return {
+        title: role.titleTag,
+        description: role.metaDescription,
+        canonical,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            personNode,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: role.h1, item: canonical },
               ],
             },
           ],

@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "site": "https://prince-portfolio.simplicion-com.workers.dev",
+  "name": "Prince Kumar",
+  "resources": [
+    { "type": "llms", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms.txt" },
+    { "type": "llms-full", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt" },
+    { "type": "markdown-doc", "url": "https://prince-portfolio.simplicion-com.workers.dev/services.md" },
+    { "type": "pricing", "url": "https://prince-portfolio.simplicion-com.workers.dev/pricing.md" },
+    { "type": "sitemap", "url": "https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml" },
+    { "type": "tool", "name": "AI Workflow ROI & 30-Day MVP Scope Estimator", "url": "https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator" }
+  ]
+}
