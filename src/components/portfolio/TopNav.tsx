@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { princeProfile } from '../../data/princePortfolioData';
+import { withBase } from '../../utils/routing';
 
 interface TopNavProps {
   currentView: string;
@@ -39,10 +40,10 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
     return () => document.removeEventListener('click', handleDocClick);
   }, []);
 
-  const handleLink = (e: React.MouseEvent, hash: string) => {
+  const handleLink = (e: React.MouseEvent, target: string) => {
     e.preventDefault();
     setOpenMenu(null);
-    onNavigate(hash);
+    onNavigate(target);
   };
 
   return (
@@ -51,8 +52,8 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
         <a
           aria-label="Prince Kumar, home"
           className="logo"
-          href="#/"
-          onClick={(e) => handleLink(e, '#/')}
+          href={withBase('/')}
+          onClick={(e) => handleLink(e, '/')}
         >
           <svg aria-hidden="true" className="lm" viewBox="0 0 64 64">
             <path
@@ -68,8 +69,8 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
             data-v="about"
             className={currentView === 'about' ? 'on' : undefined}
             aria-current={currentView === 'about' ? 'page' : undefined}
-            href="#/about"
-            onClick={(e) => handleLink(e, '#/about')}
+            href={withBase('/about')}
+            onClick={(e) => handleLink(e, '/about')}
           >
             About
           </a>
@@ -77,8 +78,8 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
             data-v="work"
             className={currentView === 'work' ? 'on' : undefined}
             aria-current={currentView === 'work' ? 'page' : undefined}
-            href="#/work"
-            onClick={(e) => handleLink(e, '#/work')}
+            href={withBase('/work')}
+            onClick={(e) => handleLink(e, '/work')}
           >
             Work
           </a>
@@ -86,16 +87,16 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
             data-v="contact"
             className={currentView === 'contact' ? 'on' : undefined}
             aria-current={currentView === 'contact' ? 'page' : undefined}
-            href="#/contact"
-            onClick={(e) => handleLink(e, '#/contact')}
+            href={withBase('/contact')}
+            onClick={(e) => handleLink(e, '/contact')}
           >
             Contact
           </a>
           <span aria-hidden="true" className="sep" />
           <a
             className="rs"
-            href="#/resume"
-            onClick={(e) => handleLink(e, '#/resume')}
+            href={withBase('/resume')}
+            onClick={(e) => handleLink(e, '/resume')}
           >
             View Resume
           </a>
@@ -114,34 +115,41 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
             <div className="cta-card">
               <a
                 data-v="about"
-                href="#/about"
+                href={withBase('/about')}
                 role="menuitem"
-                onClick={(e) => handleLink(e, '#/about')}
+                onClick={(e) => handleLink(e, '/about')}
               >
                 <span className="ct"><b>About</b></span>
               </a>
               <a
                 data-v="work"
-                href="#/work"
+                href={withBase('/work')}
                 role="menuitem"
-                onClick={(e) => handleLink(e, '#/work')}
+                onClick={(e) => handleLink(e, '/work')}
               >
                 <span className="ct"><b>Work</b></span>
               </a>
               <a
                 data-v="contact"
-                href="#/contact"
+                href={withBase('/contact')}
                 role="menuitem"
-                onClick={(e) => handleLink(e, '#/contact')}
+                onClick={(e) => handleLink(e, '/contact')}
               >
                 <span className="ct"><b>Contact</b></span>
               </a>
               <a
-                href="#/resume"
+                href={withBase('/resume')}
                 role="menuitem"
-                onClick={(e) => handleLink(e, '#/resume')}
+                onClick={(e) => handleLink(e, '/resume')}
               >
                 <span className="ct"><b>View Resume</b></span>
+              </a>
+              <a
+                href={withBase('/tools/ai-mvp-roi-estimator')}
+                role="menuitem"
+                onClick={(e) => handleLink(e, '/tools/ai-mvp-roi-estimator')}
+              >
+                <span className="ct"><b>AI ROI Estimator</b></span>
               </a>
             </div>
           </div>
@@ -151,13 +159,13 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
           <a
             aria-haspopup="true"
             className="btn"
-            href="#/contact"
+            href={withBase('/contact')}
             onClick={(e) => {
               if (window.matchMedia('(hover:none)').matches && openMenu !== 'contact') {
                 e.preventDefault();
                 setOpenMenu('contact');
               } else {
-                handleLink(e, '#/contact');
+                handleLink(e, '/contact');
               }
             }}
           >

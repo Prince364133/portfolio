@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CaseStudyItem, caseStudies } from '../../data/princePortfolioData';
 import { setupRevealsAndScrubs } from '../../utils/portfolioEffects';
+import { withBase } from '../../utils/routing';
 
 interface CaseStudyViewProps {
   study: CaseStudyItem;
@@ -72,20 +73,20 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
           <div className="wrap ab9-t">
             <nav aria-label="Breadcrumb" className="nx-crumbs">
               <a
-                href="#/"
+                href={withBase('/')}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/');
+                  onNavigate('/');
                 }}
               >
                 Home
               </a>
               <i aria-hidden="true">/</i>
               <a
-                href="#/work"
+                href={withBase('/work')}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/work');
+                  onNavigate('/work');
                 }}
               >
                 Work
@@ -211,11 +212,11 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ study, onNavigate 
               {related.map((rel, idx) => (
                 <a
                   className="wp-c wp-c-clean"
-                  href={`#/${rel.slug}`}
+                  href={withBase(`/work/${rel.slug}`)}
                   key={rel.slug}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(`#/${rel.slug}`);
+                    onNavigate(`/work/${rel.slug}`);
                   }}
                 >
                   <div className="wp-c-top">

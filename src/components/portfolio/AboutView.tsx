@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { princeProfile } from '../../data/princePortfolioData';
 import { setupRevealsAndScrubs } from '../../utils/portfolioEffects';
+import { withBase } from '../../utils/routing';
 
 interface AboutViewProps {
   onNavigate: (hash: string) => void;
@@ -183,10 +184,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
             </div>
             <a
               className="link"
-              href="#/resume"
+              href={withBase('/resume')}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/resume');
+                onNavigate('/resume');
               }}
             >
               <span className="lt">View resume</span> ↗

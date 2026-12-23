@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { caseStudies, princeProfile } from '../../data/princePortfolioData';
 import { setupMarquees, setupRevealsAndScrubs } from '../../utils/portfolioEffects';
+import { withBase } from '../../utils/routing';
 
 interface HomeViewProps {
   onNavigate: (hash: string) => void;
@@ -266,7 +267,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
               ))}
             </div>
-            <a className="hc-cta" href="#/contact" onClick={(e) => handleLink(e, '#/contact')}>
+            <a className="hc-cta" href={withBase('/contact')} onClick={(e) => handleLink(e, '/contact')}>
               <span className="dot" />
               {princeProfile.hero.availabilityText}
               <i>↗</i>
@@ -295,8 +296,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             </p>
             <a
               className="link about-more"
-              href="#/about"
-              onClick={(e) => handleLink(e, '#/about')}
+              href={withBase('/about')}
+              onClick={(e) => handleLink(e, '/about')}
             >
               <span className="lt">{princeProfile.homeAbout.ctaLabel}</span>{' '}
               <span aria-hidden="true">→</span>
@@ -381,10 +382,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   <a
                     aria-label={`Read the case study: ${item.title}`}
                     className="lp-go"
-                    href={`#/${item.slug}`}
+                    href={withBase(`/work/${item.slug}`)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleLink(e, `#/${item.slug}`);
+                      handleLink(e, `/work/${item.slug}`);
                     }}
                   >
                     <i aria-hidden="true">↗</i>
@@ -422,9 +423,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   {featuredWork.map((item, idx) => (
                     <a
                       className="wk7-c wk-no-banner rv"
-                      href={`#/${item.slug}`}
+                      href={withBase(`/work/${item.slug}`)}
                       key={item.slug}
-                      onClick={(e) => handleLink(e, `#/${item.slug}`)}
+                      onClick={(e) => handleLink(e, `/work/${item.slug}`)}
                     >
                       <div className="wk-card-top">
                         <span className="wk-kicker">
@@ -450,8 +451,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   ))}
                   <a
                     className="wk7-all"
-                    href="#/work"
-                    onClick={(e) => handleLink(e, '#/work')}
+                    href={withBase('/work')}
+                    onClick={(e) => handleLink(e, '/work')}
                   >
                     <span aria-hidden="true" className="ic">→</span>
                     <span className="lbl">View all work</span>
@@ -462,7 +463,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </div>
 
           <div className="work-more rv">
-            <a className="link" href="#/work" onClick={(e) => handleLink(e, '#/work')}>
+            <a className="link" href={withBase('/work')} onClick={(e) => handleLink(e, '/work')}>
               <span className="lt">View all work</span> <span aria-hidden="true">→</span>
             </a>
           </div>

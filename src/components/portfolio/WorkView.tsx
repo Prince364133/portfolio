@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { caseStudies, systemsCatalog } from '../../data/princePortfolioData';
 import { setupRevealsAndScrubs } from '../../utils/portfolioEffects';
+import { withBase } from '../../utils/routing';
 
 interface WorkViewProps {
   onNavigate: (hash: string) => void;
@@ -95,11 +96,11 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
                 {caseList.map((c, idx) => (
                   <a
                     className="wp-c wp-c-clean"
-                    href={`#/${c.slug}`}
+                    href={withBase(`/work/${c.slug}`)}
                     key={c.slug}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`#/${c.slug}`);
+                      onNavigate(`/work/${c.slug}`);
                     }}
                   >
                     <div className="wp-c-top">
@@ -132,11 +133,11 @@ export const WorkView: React.FC<WorkViewProps> = ({ onNavigate }) => {
                 {practiceList.map((c, idx) => (
                   <a
                     className="wp-c wp-c-clean"
-                    href={`#/${c.slug}`}
+                    href={withBase(`/work/${c.slug}`)}
                     key={c.slug}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`#/${c.slug}`);
+                      onNavigate(`/work/${c.slug}`);
                     }}
                   >
                     <div className="wp-c-top">

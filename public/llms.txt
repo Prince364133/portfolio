@@ -1,0 +1,31 @@
+# Prince Kumar — Founder, Head of Engineering & Full-Stack Systems Architect
+
+> Builds production AI automation pipelines (n8n, Gemini, RAG), zero-to-one SaaS & Android apps, and 40+ module enterprise ERPs. Leading engineering at Saavik Solutions Inc. in Delhi, India (28+ platforms shipped since 2023).
+
+## Core Pages
+- [Home](https://prince-portfolio.simplicion-com.workers.dev/): Overview, capabilities, featured platforms, and client testimonials
+- [About & Venture History](https://prince-portfolio.simplicion-com.workers.dev/about): Career track across Saavik Solutions Inc., corporate & founding roles
+- [Work & Case Studies](https://prince-portfolio.simplicion-com.workers.dev/work): All 28 platforms, 9 case studies, and 3 leadership playbooks
+- [Resume](https://prince-portfolio.simplicion-com.workers.dev/resume): Executive CV & full technology stack
+- [Contact](https://prince-portfolio.simplicion-com.workers.dev/contact): Direct Email & WhatsApp engagement channels
+- [Services Spec (Markdown)](https://prince-portfolio.simplicion-com.workers.dev/services.md)
+- [Full Site Context](https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt)
+
+## Architecture Services & Tools
+- [AI & n8n Workflow Automation](https://prince-portfolio.simplicion-com.workers.dev/services/ai-workflow-automation)
+- [Zero-to-One SaaS & MVP Engineering](https://prince-portfolio.simplicion-com.workers.dev/services/zero-to-one-saas-mvp)
+- [Enterprise ERP & 40+ Module IMS](https://prince-portfolio.simplicion-com.workers.dev/services/enterprise-erp-architecture)
+- [Fractional Head of Engineering & Team Audits](https://prince-portfolio.simplicion-com.workers.dev/services/fractional-engineering-leadership)
+- [AI Workflow ROI & 30-Day MVP Scope Estimator](https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator)
+
+## Featured Case Studies
+- [Kridaz.com — Sports Tech & AI SEO Platform](https://prince-portfolio.simplicion-com.workers.dev/work/kridaz)
+- [EA Overseas — Concept to v1 in 30 Days](https://prince-portfolio.simplicion-com.workers.dev/work/eaoverseas)
+- [Hubsnap — AI Creator OS](https://prince-portfolio.simplicion-com.workers.dev/work/hubsnap)
+- [IMS — 40+ Module Enterprise Management Suite](https://prince-portfolio.simplicion-com.workers.dev/work/ims)
+
+## Contact
+- Email: princegupta3641@gmail.com
+- Phone / WhatsApp: +91-6205170591 (https://wa.me/916205170591)
+- GitHub: https://github.com/Prince364133
+- LinkedIn: https://linkedin.com/in/prince-kumar-055950398

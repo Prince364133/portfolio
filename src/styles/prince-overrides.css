@@ -1051,3 +1051,61 @@ nav.top::before {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Prerender crawler fallback (replaced on React mount) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Footer SEO Hub (Services, Case Studies, Free Tool links) */
+.ft-seo-hub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin: 42px 0 34px;
+  padding: 26px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+}
+
+.ft-seo-col .tagm {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.ft-seo-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ft-seo-links a {
+  color: var(--t2);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ft-seo-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .ft-seo-hub {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+    gap: 20px;
+  }
+}

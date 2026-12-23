@@ -1,0 +1,186 @@
+import { caseStudies, princeProfile } from '../data/princePortfolioData';
+import { PRINCE_SITE_URL, princeSeoRouteMeta, princeServicePages } from '../data/seoServicesData';
+
+export interface ResolvedPrinceSeo {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType?: string;
+  jsonLd: Record<string, unknown>;
+}
+
+const personNode = {
+  '@type': 'Person',
+  '@id': `${PRINCE_SITE_URL}/#person`,
+  name: princeProfile.fullName,
+  jobTitle: 'Founder, Head of Engineering & Full-Stack Systems Architect',
+  url: PRINCE_SITE_URL,
+  image: `${PRINCE_SITE_URL}/media/prince-portrait.webp`,
+  email: princeProfile.email,
+  telephone: princeProfile.phone,
+  sameAs: [princeProfile.linkedin, princeProfile.github, princeProfile.website],
+  knowsAbout: [
+    'Full-Stack Web Engineering',
+    'Next.js & TypeScript Architecture',
+    'AI Workflow Automation',
+    'n8n Automation Pipelines',
+    'Gemini & OpenAI Integrations',
+    'RAG Systems',
+    'Capacitor Android Apps',
+    'Enterprise ERP & RBAC Systems',
+    'Zero-to-One SaaS MVP Development',
+  ],
+};
+
+export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
+  const clean = route === '/' ? '/' : route.replace(/\/+$/, '');
+
+  if (princeSeoRouteMeta[clean]) {
+    const base = princeSeoRouteMeta[clean];
+    const canonical = clean === '/' ? `${PRINCE_SITE_URL}/` : `${PRINCE_SITE_URL}${clean}`;
+    const graph: Record<string, unknown>[] = [
+      personNode,
+      {
+        '@type': 'WebSite',
+        '@id': `${PRINCE_SITE_URL}/#website`,
+        name: 'Prince Kumar Portfolio',
+        url: `${PRINCE_SITE_URL}/`,
+      },
+    ];
+    if (clean === '/tools/ai-mvp-roi-estimator') {
+      graph.push({
+        '@type': 'WebApplication',
+        name: 'AI Workflow ROI & 30-Day MVP Scope Estimator',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Web',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      });
+    } else if (clean !== '/') {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: base.title.split('|')[0].trim(), item: canonical },
+        ],
+      });
+    }
+    return {
+      title: base.title,
+      description: base.description,
+      canonical,
+      ogType: 'website',
+      jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+    };
+  }
+
+  if (clean.startsWith('/services/')) {
+    const slug = clean.replace('/services/', '');
+    const srv = princeServicePages.find((s) => s.slug === slug);
+    if (srv) {
+      const canonical = `${PRINCE_SITE_URL}/services/${srv.slug}`;
+      return {
+        title: srv.titleTag,
+        description: srv.metaDescription,
+        canonical,
+        ogType: 'website',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            personNode,
+            {
+              '@type': 'Service',
+              name: srv.h1,
+              description: srv.metaDescription,
+              url: canonical,
+              provider: { '@id': `${PRINCE_SITE_URL}/#person` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: srv.h1, item: canonical },
+              ],
+            },
+          ],
+        },
+      };
+    }
+  }
+
+  if (clean.startsWith('/work/')) {
+    const slug = clean.replace('/work/', '');
+    const cs = caseStudies.find((c) => c.slug === slug);
+    if (cs) {
+      const canonical = `${PRINCE_SITE_URL}/work/${cs.slug}`;
+      return {
+        title: `${cs.title.slice(0, 44)} | Prince Kumar`,
+        description: cs.heroSummary.slice(0, 158),
+        canonical,
+        ogType: 'article',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            personNode,
+            {
+              '@type': 'TechArticle',
+              headline: cs.title,
+              description: cs.heroSummary,
+              author: { '@id': `${PRINCE_SITE_URL}/#person` },
+              datePublished: '2026-12-21',
+              dateModified: '2026-12-23',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Work', item: `${PRINCE_SITE_URL}/work` },
+                { '@type': 'ListItem', position: 3, name: cs.title, item: canonical },
+              ],
+            },
+          ],
+        },
+      };
+    }
+  }
+
+  return resolvePrinceRouteMeta('/');
+}
+
+export function applyPrinceSeo(route: string): void {
+  if (typeof document === 'undefined') return;
+  const meta = resolvePrinceRouteMeta(route);
+  document.title = meta.title;
+
+  const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+    let el = document.querySelector<HTMLMetaElement>(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', content);
+  };
+
+  setMeta('meta[name="description"]', 'name', 'description', meta.description);
+  setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+  setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
+  setMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+  setMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType || 'website');
+
+  let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canon) {
+    canon = document.createElement('link');
+    canon.setAttribute('rel', 'canonical');
+    document.head.appendChild(canon);
+  }
+  canon.setAttribute('href', meta.canonical);
+
+  let script = document.getElementById('prince-jsonld') as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'prince-jsonld';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(meta.jsonLd);
+}

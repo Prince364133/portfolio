@@ -1,6 +1,7 @@
 import React from 'react';
 import { executiveProfile, corporateCompanies, ventureCompanies } from '../../data/workLogsData';
 import { princeProfile } from '../../data/princePortfolioData';
+import { withBase } from '../../utils/routing';
 
 interface ResumeViewProps {
   onNavigate: (hash: string) => void;
@@ -30,10 +31,10 @@ export const ResumeView: React.FC<ResumeViewProps> = ({ onNavigate }) => {
         <div className="wrap rs-hero-in">
           <nav aria-label="Breadcrumb" className="nx-crumbs no-print">
             <a
-              href="#/"
+              href={withBase('/')}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/');
+                onNavigate('/');
               }}
             >
               Home
@@ -55,10 +56,10 @@ export const ResumeView: React.FC<ResumeViewProps> = ({ onNavigate }) => {
               </button>
               <a
                 className="rs-btn-ghost"
-                href="#/contact"
+                href={withBase('/contact')}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/contact');
+                  onNavigate('/contact');
                 }}
               >
                 Get in touch →

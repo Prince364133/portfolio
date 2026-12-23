@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { withBase } from '../../utils/routing';
 
 interface DockProps {
   currentView: string;
@@ -35,11 +36,11 @@ export const Dock: React.FC<DockProps> = ({ currentView, onNavigate }) => {
         aria-label="Home"
         className="dk-b dk-home"
         hidden={currentView === 'home'}
-        href="#/"
+        href={withBase('/')}
         id="dkHome"
         onClick={(e) => {
           e.preventDefault();
-          onNavigate('#/');
+          onNavigate('/');
         }}
       >
         <svg aria-hidden="true" fill="none" height="12" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 16 16" width="12">

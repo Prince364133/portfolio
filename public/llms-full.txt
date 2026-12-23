@@ -1,0 +1,23 @@
+# Prince Kumar — Full Portfolio, Case Studies & Stack Reference
+
+Canonical URL: https://prince-portfolio.simplicion-com.workers.dev
+Email: princegupta3641@gmail.com
+Phone / WhatsApp: +91-6205170591
+GitHub: https://github.com/Prince364133
+LinkedIn: https://linkedin.com/in/prince-kumar-055950398
+
+## Executive Summary
+Entrepreneur, Head of Engineering at Saavik Solutions Inc. (onboarded Feb 23, 2026), and Full-Stack Systems Architect from Delhi, India. Built 28+ platforms since 2023 across EdTech, SportsTech, SaaS, AI automation, enterprise ERPs, and mobile Android apps.
+
+## Core Proof Points
+- Audited 8 engineers and designers at Saavik Solutions Inc. and shipped 124+ technical deliverables.
+- Architected Kridaz.com across Next.js, TypeScript, TailwindCSS v4, Capacitor Android (v1.3.0), Redis resilience, and JSON-LD GEO (1,000+ commits).
+- Launched EA Overseas Global Education Portal from unstructured concept to Version 1 live production in 30 days.
+- Built 40+ enterprise modules inside IMS (HRMS, Billing, Inventory, CRM, RBAC).
+- Built Hubsnap AI Creator OS & AutoShort Studio with Gemini, n8n, and FFmpeg video assembly.
+
+## Core Stack
+- Frontend: React.js, Next.js, TypeScript, Tailwind CSS, Capacitor Android
+- Backend: Node.js, Express.js, Python, REST APIs, RBAC, Prisma, Redis, Razorpay
+- Databases: MongoDB, Firebase (Auth, Firestore, Storage), PostgreSQL
+- AI & Automation: Gemini API, ChatGPT/OpenAI, RAG pipelines, n8n workflows, FFmpeg automation

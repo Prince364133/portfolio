@@ -6,9 +6,15 @@ import { WorkView } from './components/portfolio/WorkView';
 import { ContactView } from './components/portfolio/ContactView';
 import { CaseStudyView } from './components/portfolio/CaseStudyView';
 import { ResumeView } from './components/portfolio/ResumeView';
+import { ServiceView } from './components/portfolio/ServiceView';
+import { PrinceToolView } from './components/portfolio/PrinceToolView';
 import { Footer } from './components/portfolio/Footer';
 import { Dock } from './components/portfolio/Dock';
 import { caseStudies } from './data/princePortfolioData';
+import { princeServicePages } from './data/seoServicesData';
+import { normalizeRouteTarget, withBase } from './utils/routing';
+import { applyPrinceSeo } from './utils/seoHead';
+import { captureUtmParams, trackEvent } from './utils/analytics';
 
 declare global {
   interface Window {
@@ -25,18 +31,30 @@ declare global {
   }
 }
 
-function resolveViewFromHash(hash: string): string {
-  const clean = hash.replace(/^#\/?/, '').split('/')[0].trim().toLowerCase();
-  if (!clean || clean === 'home') return 'home';
-  if (['about', 'work', 'contact', 'resume'].includes(clean)) return clean;
-  if (caseStudies.some((c) => c.slug === clean)) return clean;
-  return 'home';
+function resolveInitialRoute(): string {
+  if (typeof window === 'undefined') return '/';
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    return normalizeRouteTarget(window.location.hash);
+  }
+  return normalizeRouteTarget(window.location.pathname);
 }
 
 export const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<string>(() => resolveViewFromHash(window.location.hash));
+  const [currentRoute, setCurrentRoute] = useState<string>(() => resolveInitialRoute());
 
-  // Initialize Lenis smooth scroll once
+  useEffect(() => {
+    captureUtmParams();
+    if (window.location.hash && window.location.hash.startsWith('#/')) {
+      const clean = normalizeRouteTarget(window.location.hash);
+      window.history.replaceState(null, '', withBase(clean));
+    }
+  }, []);
+
+  useEffect(() => {
+    applyPrinceSeo(currentRoute);
+    trackEvent('page_view_virtual', { path: currentRoute });
+  }, [currentRoute]);
+
   useEffect(() => {
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (rm || !window.Lenis) return;
@@ -53,11 +71,9 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Sync view on hashchange / popstate
   useEffect(() => {
     const sync = () => {
-      const next = resolveViewFromHash(window.location.hash);
-      setCurrentView(next);
+      setCurrentRoute(resolveInitialRoute());
     };
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
@@ -67,17 +83,13 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const navigate = useCallback((hash: string) => {
-    const normalized = hash.startsWith('#') ? hash : `#/${hash}`;
-    const next = resolveViewFromHash(normalized);
-    if (window.location.hash !== normalized) {
-      try {
-        window.history.pushState(null, '', normalized);
-      } catch {
-        window.location.hash = normalized;
-      }
+  const navigate = useCallback((target: string) => {
+    const nextRoute = normalizeRouteTarget(target);
+    const nextUrl = withBase(nextRoute);
+    if (window.location.pathname !== nextUrl || window.location.hash) {
+      window.history.pushState(null, '', nextUrl);
     }
-    setCurrentView(next);
+    setCurrentRoute(nextRoute);
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
       window.__lenis.resize();
@@ -87,21 +99,34 @@ export const App: React.FC = () => {
     window.dispatchEvent(new Event('scroll'));
   }, []);
 
-  const activeCaseStudy = caseStudies.find((c) => c.slug === currentView);
+  const currentViewKey =
+    currentRoute === '/'
+      ? 'home'
+      : currentRoute.startsWith('/work/')
+      ? currentRoute.slice('/work/'.length)
+      : currentRoute.slice(1);
+
+  const activeCaseStudy = caseStudies.find((c) => `/work/${c.slug}` === currentRoute);
+  const activeService = princeServicePages.find((s) => `/services/${s.slug}` === currentRoute);
+  const isTool = currentRoute === '/tools/ai-mvp-roi-estimator';
 
   return (
     <>
-      <TopNav currentView={currentView} onNavigate={navigate} />
+      <TopNav currentView={currentViewKey} onNavigate={navigate} />
 
-      {currentView === 'home' && <HomeView onNavigate={navigate} />}
-      {currentView === 'about' && <AboutView onNavigate={navigate} />}
-      {currentView === 'work' && <WorkView onNavigate={navigate} />}
-      {currentView === 'contact' && <ContactView />}
-      {currentView === 'resume' && <ResumeView onNavigate={navigate} />}
+      {currentRoute === '/' && <HomeView onNavigate={navigate} />}
+      {currentRoute === '/about' && <AboutView onNavigate={navigate} />}
+      {currentRoute === '/work' && <WorkView onNavigate={navigate} />}
+      {currentRoute === '/contact' && <ContactView />}
+      {currentRoute === '/resume' && <ResumeView onNavigate={navigate} />}
       {activeCaseStudy && <CaseStudyView study={activeCaseStudy} onNavigate={navigate} />}
+      {activeService && (
+        <ServiceView slug={activeService.slug} withBase={withBase} onNavigate={navigate} />
+      )}
+      {isTool && <PrinceToolView withBase={withBase} onNavigate={navigate} />}
 
-      <Footer />
-      <Dock currentView={currentView} onNavigate={navigate} />
+      <Footer onNavigate={navigate} />
+      <Dock currentView={currentViewKey} onNavigate={navigate} />
     </>
   );
 };

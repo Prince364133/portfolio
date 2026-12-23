@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { princeProfile } from '../../data/princePortfolioData';
+import { princeProfile, caseStudies } from '../../data/princePortfolioData';
+import { princeServicePages } from '../../data/seoServicesData';
+import { withBase } from '../../utils/routing';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate: (target: string) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [istTime, setIstTime] = useState<string>('');
   const [openMenu, setOpenMenu] = useState(false);
   const portraitUrl = `${import.meta.env.BASE_URL}media/prince-portrait.webp`;
@@ -95,6 +101,52 @@ export const Footer: React.FC = () => {
           Hiring for full-stack engineering, AI automation architecture, or have a product to build from zero to launch? Tell me what you&apos;re working on and we&apos;ll take it from there.
         </p>
 
+        <div className="ft-seo-hub">
+          <div className="ft-seo-col">
+            <span className="tagm">Services &amp; Architecture</span>
+            <div className="ft-seo-links">
+              {princeServicePages.map((s) => (
+                <a
+                  href={withBase(`/services/${s.slug}`)}
+                  key={s.slug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/services/${s.slug}`);
+                  }}
+                >
+                  {s.h1}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="ft-seo-col">
+            <span className="tagm">Featured Case Studies &amp; Tools</span>
+            <div className="ft-seo-links">
+              {caseStudies.slice(0, 6).map((cs) => (
+                <a
+                  href={withBase(`/work/${cs.slug}`)}
+                  key={cs.slug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/work/${cs.slug}`);
+                  }}
+                >
+                  {cs.title}
+                </a>
+              ))}
+              <a
+                href={withBase('/tools/ai-mvp-roi-estimator')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/tools/ai-mvp-roi-estimator');
+                }}
+              >
+                Free AI Workflow ROI &amp; MVP Scope Estimator ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="ft-soc rv in">
           <a href={princeProfile.linkedin} rel="noopener noreferrer" target="_blank">
             <span className="lt">LinkedIn</span> ↗
@@ -109,7 +161,10 @@ export const Footer: React.FC = () => {
 
         <div className="ft-bot">
           <span>© 2026 {princeProfile.fullName}</span>
-          <span>Built with systems &amp; AI.</span>
+          <span>
+            Built with systems &amp; AI · <a href={withBase('/llms.txt')}>llms.txt</a> ·{' '}
+            <a href={withBase('/sitemap.xml')}>sitemap.xml</a>
+          </span>
         </div>
       </div>
     </footer>
