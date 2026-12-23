@@ -1,0 +1,15 @@
+{
+  "name": "PrinceStackBuilder",
+  "short_name": "PrinceStack",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0705",
+  "theme_color": "#0a0705",
+  "icons": [
+    {
+      "src": "/media/prince-portrait.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

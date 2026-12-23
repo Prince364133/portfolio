@@ -246,15 +246,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <a href={princeProfile.github} rel="noopener noreferrer" target="_blank">
             <span className="lt">GitHub</span> ↗
           </a>
-          <a href={princeProfile.brandSocials.x} rel="noopener noreferrer" target="_blank">
-            <span className="lt">X (@PrinceProdStack)</span> ↗
-          </a>
-          <a href={princeProfile.brandSocials.youtube} rel="noopener noreferrer" target="_blank">
-            <span className="lt">YouTube</span> ↗
-          </a>
-          <a href={princeProfile.brandSocials.instagram} rel="noopener noreferrer" target="_blank">
-            <span className="lt">Instagram</span> ↗
-          </a>
           <a href={princeProfile.website} rel="noopener noreferrer" target="_blank">
             <span className="lt">Website</span> ↗
           </a>
@@ -262,7 +253,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="ft-bot">
           <span>
-            © 2026 {princeProfile.fullName} · {princeProfile.brandName} ({princeProfile.brandHandle})
+            © 2026 {princeProfile.brandName} ({princeProfile.fullName})
           </span>
           <span>
             Built with systems &amp; AI · <a href={withBase('/llms.txt')}>llms.txt</a> ·{' '}

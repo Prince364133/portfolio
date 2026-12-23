@@ -50,7 +50,7 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onNavigate }) => {
     <nav className="top" id="nav" ref={navRef} style={{ ['--ov' as string]: '0.000' }}>
       <div className="nav-in">
         <a
-          aria-label="Prince Kumar, home"
+          aria-label="PrinceStackBuilder — Prince Kumar, home"
           className="logo"
           href={withBase('/')}
           onClick={(e) => handleLink(e, '/')}

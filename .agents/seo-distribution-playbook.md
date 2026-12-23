@@ -1,18 +1,30 @@
-# SEO, Backlink & AI-Citation Distribution Playbook — Prince Kumar (PrinceProdStack)
+# SEO, Backlink & AI-Citation Distribution Playbook — Prince Kumar (PrinceStackBuilder)
 
 **Current Production URL:** https://prince-portfolio.simplicion-com.workers.dev
-**Brand Identity:** `PrinceProdStack` (`@PrinceProdStack` — keep `PrinceProdStack` as one compound word everywhere)
+**Brand Identity:** `PrinceStackBuilder` (always write `PrinceStackBuilder` as one compound word; keep `"Prince Stack Builder"` only in schema `alternateName`)
 **Sitemap:** https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml
 **LLMs Index:** https://prince-portfolio.simplicion-com.workers.dev/llms.txt
 **AI Catalog:** https://prince-portfolio.simplicion-com.workers.dev/.well-known/ai-catalog.json
 **Pricing & Engagement Scopes:** https://prince-portfolio.simplicion-com.workers.dev/pricing.md
 
-## 0. PrinceProdStack Brand & Handle Claim Kit (`@PrinceProdStack`)
-Claim handles in order before registering the custom domain, keeping `PrinceProdStack` spelled as one compound word everywhere:
-1. **Social Handles:** Instagram `@princeprodstack`, X `@PrinceProdStack`, GitHub `github.com/princeprodstack`, YouTube `@princeprodstack`, LinkedIn `/in/princeprodstack`.
-2. **Custom Domain:** Buy `princeprodstack.com` (and optionally `princeprodstack.dev` as a redirect), bind it in Cloudflare Workers Custom Domains, then replace `https://prince-portfolio.simplicion-com.workers.dev` across `PRINCE_SITE_URL` (`src/data/seoServicesData.ts`), `index.html`, `public/robots.txt`, `public/llms.txt`, `public/llms-full.txt`, and `public/.well-known/ai-catalog.json`.
-3. **Unified Display Name:** `Prince | PrinceProdStack` (or `PrinceProdStack | Production Software Engineer` on LinkedIn/YouTube).
-4. **GitHub Profile README:** Create `princeprodstack/princeprodstack` README mentioning `PrinceProdStack` and linking straight to the live portfolio.
+## 0. PrinceStackBuilder Claim & Brand Launch Kit
+*Note: Only verified live social profiles (`Prince364133` GitHub, `prince-kumar-055950398` LinkedIn) are currently in `sameAs` JSON-LD so Google never sees unowned 404 URLs. Add the new handles to `sameAs` in `src/utils/seoHead.ts` immediately after claiming them.*
+
+1. **Social Handles to Claim First:**
+   - GitHub: `https://github.com/princestackbuilder`
+   - YouTube: `https://www.youtube.com/@princestackbuilder`
+   - Instagram: `https://www.instagram.com/princestackbuilder/`
+   - LinkedIn custom slug: `/in/princestackbuilder`
+   - X (15-char limit — `@princestackbuilder` is 18 chars): `@PrinceStackEng` (currently set in `twitter:site` / `twitter:creator`) or `@PrinceProdStack`
+2. **Custom Domain Upgrade (`https://princestackbuilder.com`):**
+   - Bind `princestackbuilder.com` in Cloudflare Workers Custom Domains (consistent non-`www` or `www`), then replace `https://prince-portfolio.simplicion-com.workers.dev` across `PRINCE_SITE_URL` (`src/data/seoServicesData.ts`), `index.html`, `public/robots.txt`, `public/llms.txt`, `public/llms-full.txt`, and `public/.well-known/ai-catalog.json`, and push `main` to auto-deploy.
+3. **Unified Display Name & Bios:**
+   - Display Name everywhere: `PrinceStackBuilder | Prince Kumar`
+   - GitHub bio: `PrinceStackBuilder — Full-stack & AI software engineer building and shipping production systems fast. Open to roles & sponsorships.`
+   - GitHub Profile README (`princestackbuilder/princestackbuilder`): Include `# PrinceStackBuilder`, 3 pinned real projects, and direct link to `https://princestackbuilder.com`.
+   - X bio (<= 160 chars): `PrinceStackBuilder (Prince Kumar) — Full-stack & AI software engineer shipping production systems fast.`
+4. **Validation Tools After Domain Switch:**
+   - Google Rich Results Test (`ProfilePage`), Schema.org Validator (`@graph`), and PageSpeed Insights.
 
 ## 1. Custom Domain Upgrade & Day-1 Search Indexing
 1. **Custom Domain Upgrade (Highest Ranking Impact):**

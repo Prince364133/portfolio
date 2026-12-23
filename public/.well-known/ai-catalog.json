@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "site": "https://prince-portfolio.simplicion-com.workers.dev",
-  "name": "Prince Kumar (PrinceProdStack)",
-  "alternateName": ["PrinceProdStack", "Prince Prod Stack", "@PrinceProdStack"],
+  "name": "PrinceStackBuilder (Prince Kumar)",
+  "alternateName": ["PrinceStackBuilder", "Prince Stack Builder"],
   "resources": [
     { "type": "llms", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms.txt" },
     { "type": "llms-full", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt" },

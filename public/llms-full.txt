@@ -1,12 +1,11 @@
-# PrinceProdStack — Prince Kumar | Full Portfolio, Case Studies & Stack Reference
+# PrinceStackBuilder — Prince Kumar | Full Portfolio, Case Studies & Stack Reference
 
 Canonical URL: https://prince-portfolio.simplicion-com.workers.dev
-Brand Identity: PrinceProdStack (@PrinceProdStack, https://princeprodstack.com/)
+Brand Identity: PrinceStackBuilder (Prince Stack Builder · planned domain: https://princestackbuilder.com/)
 Email: princegupta3641@gmail.com
 Phone / WhatsApp: +91-6205170591
-GitHub: https://github.com/Prince364133 | https://github.com/princeprodstack
-LinkedIn: https://linkedin.com/in/prince-kumar-055950398 | https://www.linkedin.com/in/princeprodstack
-X / YouTube / Instagram: @PrinceProdStack | https://www.youtube.com/@princeprodstack | https://www.instagram.com/princeprodstack/
+GitHub: https://github.com/Prince364133
+LinkedIn: https://linkedin.com/in/prince-kumar-055950398
 
 ## Executive Summary
 Entrepreneur, Head of Engineering at Saavik Solutions Inc. (onboarded Feb 23, 2026), and Full-Stack Systems Architect from Delhi, India. Built 28+ platforms since 2023 across EdTech, SportsTech, SaaS, AI automation, enterprise ERPs, and mobile Android apps.

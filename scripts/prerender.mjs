@@ -45,10 +45,10 @@ async function run() {
   const routeDefs = [
     {
       path: '/',
-      markdown: `# ${princeProfile.brandName} — ${princeProfile.fullName} | Production & Full-Stack Software Engineer\n\n${princeProfile.hero.subcopy}\n\n## Services & Roles\n${princeServicePages.map((s) => `- [${s.h1}](${PRINCE_SITE_URL}/services/${s.slug})`).join('\n')}\n\n## Case Studies\n${caseStudies.map((c) => `- [${c.title}](${PRINCE_SITE_URL}/work/${c.slug}) — ${c.cardDesc}`).join('\n')}\n`,
+      markdown: `# ${princeProfile.brandName} — ${princeProfile.fullName} | Full-Stack & AI Software Engineer\n\n${princeProfile.homeAbout.statement}\n\n## Services & Roles\n${princeServicePages.map((s) => `- [${s.h1}](${PRINCE_SITE_URL}/services/${s.slug})`).join('\n')}\n\n## Case Studies\n${caseStudies.map((c) => `- [${c.title}](${PRINCE_SITE_URL}/work/${c.slug}) — ${c.cardDesc}`).join('\n')}\n`,
       bodyHtml: `
         <main style="${fallbackWrapStyle}">
-          <p>${escapeHtml(princeProfile.brandName)} (${escapeHtml(princeProfile.brandHandle)})</p>
+          <p>${escapeHtml(princeProfile.brandName)} · Full-Stack &amp; AI Software Engineer</p>
           <h1>${escapeHtml(princeProfile.fullName)} — ${escapeHtml(princeProfile.hero.headlineLine1)} ${escapeHtml(princeProfile.hero.headlineLine2)}</h1>
           <p>${escapeHtml(princeProfile.hero.subcopy)}</p>
           <p>${escapeHtml(princeProfile.homeAbout.statement)}</p>

@@ -175,29 +175,29 @@ export const princeServicePages: PrinceServicePage[] = [
 
 export const princeSeoRouteMeta: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'PrinceProdStack — Prince Kumar | Full-Stack & AI Engineer',
+    title: 'PrinceStackBuilder — Prince Kumar | Full-Stack & AI Engineer',
     description:
-      'PrinceProdStack is the engineering brand of Prince Kumar — production & full-stack software engineer shipping AI systems, SaaS & automation fast.',
+      'PrinceStackBuilder is the engineering portfolio of Prince Kumar — full-stack & AI software engineer building and shipping production systems fast.',
   },
   '/about': {
-    title: 'About PrinceProdStack (Prince Kumar) | Engineering Leadership',
+    title: 'About PrinceStackBuilder — Engineering Approach & Stack',
     description:
-      'Background of Prince Kumar (@PrinceProdStack): Head of Engineering at Saavik Solutions Inc., 28+ platforms built, 8+ builders led, and zero-to-one venture history.',
+      'Background of Prince Kumar (PrinceStackBuilder): Head of Engineering at Saavik Solutions Inc., 28+ platforms built, and zero-to-one venture history.',
   },
   '/work': {
-    title: 'Work & Case Studies | 28+ Systems Built by Prince Kumar',
+    title: 'Projects — Systems Built by PrinceStackBuilder',
     description:
-      'Explore 9 flagship case studies, 3 engineering leadership playbooks, and 16 shipped systems across AI, SaaS, EdTech, SportsTech, and Enterprise ERP.',
+      'Explore 9 flagship case studies, 3 engineering leadership playbooks, and 16 shipped systems built by Prince Kumar (PrinceStackBuilder).',
   },
   '/contact': {
-    title: 'Contact Prince Kumar | Systems Architecture & AI Consulting',
+    title: 'Work With PrinceStackBuilder — Engineering & Sponsorships',
     description:
-      'Hire Prince Kumar for Head of Engineering roles, full-stack SaaS MVPs, enterprise ERPs, or n8n AI workflow automation. Email or WhatsApp directly.',
+      'Collaborate with PrinceStackBuilder (Prince Kumar) for engineering leadership, full-stack SaaS builds, AI workflows, or technical sponsorships.',
   },
   '/resume': {
-    title: 'Resume — Prince Kumar | Head of Engineering & Systems Architect',
+    title: 'Resume — PrinceStackBuilder (Prince Kumar)',
     description:
-      'Executive CV of Prince Kumar: experience at Saavik Solutions Inc., corporate & venture leadership, technical stack across React, Node, Python & AI.',
+      'Executive CV of Prince Kumar (PrinceStackBuilder): experience at Saavik Solutions Inc., leadership, and stack across React, Node, Python & AI.',
   },
   '/tools/ai-mvp-roi-estimator': {
     title: 'Free AI Workflow ROI & MVP Estimator | Prince Kumar',

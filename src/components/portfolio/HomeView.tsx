@@ -226,8 +226,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
           <div className="portrait-sh">
             <img
-              alt={princeProfile.fullName}
+              alt={`${princeProfile.brandName} — ${princeProfile.fullName}`}
               className="portrait"
+              fetchPriority="high"
+              loading="eager"
               ref={portraitRef}
               src={portraitUrl}
             />
@@ -245,7 +247,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 color: 'var(--accent)',
               }}
             >
-              {princeProfile.brandName} · {princeProfile.brandHandle}
+              {princeProfile.brandName} · Full-Stack &amp; AI Engineer
             </span>
             <h1>
               {princeProfile.hero.headlineLine1}

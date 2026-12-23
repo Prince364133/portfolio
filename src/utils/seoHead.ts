@@ -20,34 +20,27 @@ const personNode = {
   '@type': 'Person',
   '@id': `${PRINCE_SITE_URL}/#person`,
   name: princeProfile.fullName,
-  alternateName: [princeProfile.brandName, princeProfile.brandAltName, princeProfile.brandHandle],
-  jobTitle: 'Production & Full-Stack Software Engineer · Head of Engineering',
+  alternateName: [princeProfile.brandName, princeProfile.brandAltName],
+  jobTitle: 'Full-Stack & AI Software Engineer · Head of Engineering',
   description:
-    'Production and full-stack software engineer building and shipping AI-powered systems, SaaS products, and automation fast.',
-  url: PRINCE_SITE_URL,
+    'Full-stack and AI software engineer who architects, builds, and ships production-grade software, SaaS platforms, and automation systems fast.',
+  url: `${PRINCE_SITE_URL}/`,
   image: `${PRINCE_SITE_URL}/media/prince-portrait.webp`,
-  email: princeProfile.email,
+  email: `mailto:${princeProfile.email}`,
   telephone: princeProfile.phone,
   sameAs: Array.from(
-    new Set([
-      princeProfile.linkedin,
-      princeProfile.github,
-      princeProfile.website,
-      princeProfile.plannedDomain,
-      ...Object.values(princeProfile.brandSocials),
-    ])
+    new Set([princeProfile.linkedin, princeProfile.github, princeProfile.website].filter(Boolean))
   ),
   knowsAbout: [
-    'Production Software Engineering',
-    'Full-Stack Web Engineering',
-    'Next.js & TypeScript Architecture',
-    'AI Workflow Automation',
+    'Software Engineering',
+    'Full-Stack Development',
+    'System Architecture',
+    'Artificial Intelligence',
+    'AI Automation',
+    'SaaS Engineering',
+    'Production Deployment',
+    'Next.js & TypeScript',
     'n8n Automation Pipelines',
-    'Gemini & OpenAI Integrations',
-    'RAG Systems',
-    'Capacitor Android Apps',
-    'Enterprise ERP & RBAC Systems',
-    'Zero-to-One SaaS MVP Development',
   ],
 };
 
@@ -63,15 +56,36 @@ export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
         '@type': 'WebSite',
         '@id': `${PRINCE_SITE_URL}/#website`,
         name: princeProfile.brandName,
-        alternateName: [
-          princeProfile.brandAltName,
-          princeProfile.brandHandle,
-          `${princeProfile.fullName} Portfolio`,
-        ],
+        alternateName: [princeProfile.brandAltName],
+        description:
+          'Personal brand and software engineering portfolio of Prince Kumar — full-stack and AI production systems.',
+        inLanguage: 'en',
+        publisher: { '@id': `${PRINCE_SITE_URL}/#person` },
         url: `${PRINCE_SITE_URL}/`,
       },
     ];
-    if (clean === '/tools/ai-mvp-roi-estimator') {
+    if (clean === '/') {
+      graph.push({
+        '@type': 'ProfilePage',
+        '@id': `${PRINCE_SITE_URL}/#profilepage`,
+        url: `${PRINCE_SITE_URL}/`,
+        name: `${princeProfile.brandName} — ${princeProfile.fullName}`,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${PRINCE_SITE_URL}/#website` },
+        mainEntity: { '@id': `${PRINCE_SITE_URL}/#person` },
+      });
+      const featured = caseStudies.filter((c) => c.featuredOnHome);
+      graph.push({
+        '@type': 'ItemList',
+        name: `Selected Production Systems by ${princeProfile.brandName}`,
+        itemListElement: featured.map((cs, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: cs.title,
+          url: `${PRINCE_SITE_URL}/work/${cs.slug}`,
+        })),
+      });
+    } else if (clean === '/tools/ai-mvp-roi-estimator') {
       graph.push({
         '@type': 'WebApplication',
         name: 'AI Workflow ROI & 30-Day MVP Scope Estimator',
@@ -79,7 +93,7 @@ export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
         operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       });
-    } else if (clean !== '/') {
+    } else {
       graph.push({
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -260,8 +274,9 @@ export function applyPrinceSeo(route: string): void {
   setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
   setMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType || 'website');
-  setMeta('meta[name="twitter:site"]', 'name', 'twitter:site', princeProfile.brandHandle);
-  setMeta('meta[name="twitter:creator"]', 'name', 'twitter:creator', princeProfile.brandHandle);
+  setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', princeProfile.brandName);
+  setMeta('meta[name="twitter:site"]', 'name', 'twitter:site', princeProfile.brandXHandle);
+  setMeta('meta[name="twitter:creator"]', 'name', 'twitter:creator', princeProfile.brandXHandle);
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
 
