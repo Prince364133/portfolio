@@ -20,13 +20,25 @@ const personNode = {
   '@type': 'Person',
   '@id': `${PRINCE_SITE_URL}/#person`,
   name: princeProfile.fullName,
-  jobTitle: 'Founder, Head of Engineering & Full-Stack Systems Architect',
+  alternateName: [princeProfile.brandName, princeProfile.brandAltName, princeProfile.brandHandle],
+  jobTitle: 'Production & Full-Stack Software Engineer · Head of Engineering',
+  description:
+    'Production and full-stack software engineer building and shipping AI-powered systems, SaaS products, and automation fast.',
   url: PRINCE_SITE_URL,
   image: `${PRINCE_SITE_URL}/media/prince-portrait.webp`,
   email: princeProfile.email,
   telephone: princeProfile.phone,
-  sameAs: [princeProfile.linkedin, princeProfile.github, princeProfile.website],
+  sameAs: Array.from(
+    new Set([
+      princeProfile.linkedin,
+      princeProfile.github,
+      princeProfile.website,
+      princeProfile.plannedDomain,
+      ...Object.values(princeProfile.brandSocials),
+    ])
+  ),
   knowsAbout: [
+    'Production Software Engineering',
     'Full-Stack Web Engineering',
     'Next.js & TypeScript Architecture',
     'AI Workflow Automation',
@@ -50,7 +62,12 @@ export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
       {
         '@type': 'WebSite',
         '@id': `${PRINCE_SITE_URL}/#website`,
-        name: 'Prince Kumar Portfolio',
+        name: princeProfile.brandName,
+        alternateName: [
+          princeProfile.brandAltName,
+          princeProfile.brandHandle,
+          `${princeProfile.fullName} Portfolio`,
+        ],
         url: `${PRINCE_SITE_URL}/`,
       },
     ];
@@ -75,7 +92,7 @@ export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
       title: base.title,
       description: base.description,
       canonical,
-      ogType: 'website',
+      ogType: clean === '/' ? 'profile' : 'website',
       jsonLd: { '@context': 'https://schema.org', '@graph': graph },
     };
   }
@@ -243,6 +260,10 @@ export function applyPrinceSeo(route: string): void {
   setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
   setMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType || 'website');
+  setMeta('meta[name="twitter:site"]', 'name', 'twitter:site', princeProfile.brandHandle);
+  setMeta('meta[name="twitter:creator"]', 'name', 'twitter:creator', princeProfile.brandHandle);
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
 
   let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canon) {

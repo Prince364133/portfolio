@@ -234,6 +234,19 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </div>
 
           <div className="hero-left">
+            <span
+              className="hero-kick"
+              style={{
+                display: 'inline-block',
+                marginBottom: '8px',
+                fontSize: '11.5px',
+                letterSpacing: '0.09em',
+                textTransform: 'uppercase',
+                color: 'var(--accent)',
+              }}
+            >
+              {princeProfile.brandName} · {princeProfile.brandHandle}
+            </span>
             <h1>
               {princeProfile.hero.headlineLine1}
               <br />

@@ -37,6 +37,18 @@ export interface CaseStudyItem {
 export const princeProfile = {
   firstName: 'Prince',
   fullName: executiveProfile.name,
+  brandName: 'PrinceProdStack',
+  brandHandle: '@PrinceProdStack',
+  brandAltName: 'Prince Prod Stack',
+  plannedDomain: 'https://princeprodstack.com/',
+  brandEmail: 'hello@princeprodstack.com',
+  brandSocials: {
+    github: 'https://github.com/princeprodstack',
+    x: 'https://x.com/PrinceProdStack',
+    instagram: 'https://www.instagram.com/princeprodstack/',
+    youtube: 'https://www.youtube.com/@princeprodstack',
+    linkedin: 'https://www.linkedin.com/in/princeprodstack',
+  },
   location: executiveProfile.contact.location,
   email: executiveProfile.contact.email,
   phone: executiveProfile.contact.phone,
@@ -70,7 +82,7 @@ export const princeProfile = {
   homeAbout: {
     eyebrow: 'About',
     statement:
-      "I'm Prince Kumar, a Founder & Full-Stack Systems Architect in Delhi with hands-on experience across AI automation, EdTech, SaaS, and enterprise platforms. I lead engineering at Saavik Solutions Inc. and ship products end to end across code, product, and growth.",
+      "I'm Prince Kumar (PrinceProdStack), a Production & Full-Stack Software Engineer and Systems Architect in Delhi building and shipping AI systems, EdTech, SaaS, and enterprise platforms from zero to launch. I lead engineering at Saavik Solutions Inc. and ship products end to end across code, product, and growth.",
     ctaLabel: 'Read the longer version',
   },
   workedWith: [

@@ -1,8 +1,9 @@
-# Product Marketing Context — Prince Kumar
+# Product Marketing Context — Prince Kumar (PrinceProdStack)
 
-**Document version:** v1
+**Document version:** v1.1
 **Last updated:** 2026-12-23
-**Canonical URL:** https://prince-portfolio.simplicion-com.workers.dev
+**Current Live URL:** https://prince-portfolio.simplicion-com.workers.dev
+**Brand Identity:** `PrinceProdStack` / `@PrinceProdStack` (planned custom domain: `https://princeprodstack.com/`)
 
 ## Product Overview
 **One-liner:** Prince Kumar is a Founder, Full-Stack Systems Architect & Head of Engineering building production AI automation pipelines, SaaS platforms, and enterprise web/mobile products from zero to launch.

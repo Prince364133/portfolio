@@ -175,14 +175,14 @@ export const princeServicePages: PrinceServicePage[] = [
 
 export const princeSeoRouteMeta: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Prince Kumar | Full-Stack Systems Architect & AI Engineer',
+    title: 'PrinceProdStack — Prince Kumar | Full-Stack & AI Engineer',
     description:
-      'Founder & Head of Engineering building AI automation pipelines, Next.js SaaS platforms & 40+ module ERPs. 28+ products shipped from Delhi, India.',
+      'PrinceProdStack is the engineering brand of Prince Kumar — production & full-stack software engineer shipping AI systems, SaaS & automation fast.',
   },
   '/about': {
-    title: 'About Prince Kumar | Engineering Leadership & Venture Experience',
+    title: 'About PrinceProdStack (Prince Kumar) | Engineering Leadership',
     description:
-      'Background of Prince Kumar: Head of Engineering at Saavik Solutions Inc., 28+ platforms built, 8+ builders led, and zero-to-one venture history.',
+      'Background of Prince Kumar (@PrinceProdStack): Head of Engineering at Saavik Solutions Inc., 28+ platforms built, 8+ builders led, and zero-to-one venture history.',
   },
   '/work': {
     title: 'Work & Case Studies | 28+ Systems Built by Prince Kumar',

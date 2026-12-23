@@ -1,6 +1,6 @@
-# Prince Kumar — Founder, Head of Engineering & Full-Stack Systems Architect
+# PrinceProdStack — Prince Kumar | Production & Full-Stack Software Engineer
 
-> Builds production AI automation pipelines (n8n, Gemini, RAG), zero-to-one SaaS & Android apps, and 40+ module enterprise ERPs. Leading engineering at Saavik Solutions Inc. in Delhi, India (28+ platforms shipped since 2023).
+> Official portfolio & engineering brand (`PrinceProdStack` / `@PrinceProdStack`) of Prince Kumar. Builds production AI automation pipelines (n8n, Gemini, RAG), zero-to-one SaaS & Android apps, and 40+ module enterprise ERPs. Leading engineering at Saavik Solutions Inc. in Delhi, India (28+ platforms shipped since 2023).
 
 ## Core Pages
 - [Home](https://prince-portfolio.simplicion-com.workers.dev/): Overview, capabilities, featured platforms, and client testimonials
@@ -32,8 +32,12 @@
 - [Hubsnap — AI Creator OS](https://prince-portfolio.simplicion-com.workers.dev/work/hubsnap)
 - [IMS — 40+ Module Enterprise Management Suite](https://prince-portfolio.simplicion-com.workers.dev/work/ims)
 
-## Contact
+## Contact & Brand Handles
+- Brand: PrinceProdStack (@PrinceProdStack) — upcoming domain: https://princeprodstack.com/
 - Email: princegupta3641@gmail.com
 - Phone / WhatsApp: +91-6205170591 (https://wa.me/916205170591)
-- GitHub: https://github.com/Prince364133
-- LinkedIn: https://linkedin.com/in/prince-kumar-055950398
+- GitHub: https://github.com/Prince364133 (Brand: https://github.com/princeprodstack)
+- LinkedIn: https://linkedin.com/in/prince-kumar-055950398 (Brand: https://www.linkedin.com/in/princeprodstack)
+- X / Twitter: https://x.com/PrinceProdStack
+- YouTube: https://www.youtube.com/@princeprodstack
+- Instagram: https://www.instagram.com/princeprodstack/

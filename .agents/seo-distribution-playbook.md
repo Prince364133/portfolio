@@ -1,10 +1,18 @@
-# SEO, Backlink & AI-Citation Distribution Playbook — Prince Kumar
+# SEO, Backlink & AI-Citation Distribution Playbook — Prince Kumar (PrinceProdStack)
 
 **Current Production URL:** https://prince-portfolio.simplicion-com.workers.dev
+**Brand Identity:** `PrinceProdStack` (`@PrinceProdStack` — keep `PrinceProdStack` as one compound word everywhere)
 **Sitemap:** https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml
 **LLMs Index:** https://prince-portfolio.simplicion-com.workers.dev/llms.txt
 **AI Catalog:** https://prince-portfolio.simplicion-com.workers.dev/.well-known/ai-catalog.json
 **Pricing & Engagement Scopes:** https://prince-portfolio.simplicion-com.workers.dev/pricing.md
+
+## 0. PrinceProdStack Brand & Handle Claim Kit (`@PrinceProdStack`)
+Claim handles in order before registering the custom domain, keeping `PrinceProdStack` spelled as one compound word everywhere:
+1. **Social Handles:** Instagram `@princeprodstack`, X `@PrinceProdStack`, GitHub `github.com/princeprodstack`, YouTube `@princeprodstack`, LinkedIn `/in/princeprodstack`.
+2. **Custom Domain:** Buy `princeprodstack.com` (and optionally `princeprodstack.dev` as a redirect), bind it in Cloudflare Workers Custom Domains, then replace `https://prince-portfolio.simplicion-com.workers.dev` across `PRINCE_SITE_URL` (`src/data/seoServicesData.ts`), `index.html`, `public/robots.txt`, `public/llms.txt`, `public/llms-full.txt`, and `public/.well-known/ai-catalog.json`.
+3. **Unified Display Name:** `Prince | PrinceProdStack` (or `PrinceProdStack | Production Software Engineer` on LinkedIn/YouTube).
+4. **GitHub Profile README:** Create `princeprodstack/princeprodstack` README mentioning `PrinceProdStack` and linking straight to the live portfolio.
 
 ## 1. Custom Domain Upgrade & Day-1 Search Indexing
 1. **Custom Domain Upgrade (Highest Ranking Impact):**
