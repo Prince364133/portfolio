@@ -1,14 +1,97 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "site": "https://prince-portfolio.simplicion-com.workers.dev",
-  "name": "PrinceStackBuilder (Prince Kumar)",
-  "alternateName": ["PrinceStackBuilder", "Prince Stack Builder"],
+  "name": "PrinceStackBuilder — Prince Kumar",
+  "alternateNames": [
+    "Prince Kumar",
+    "PrinceStackEng"
+  ],
+  "role": "Full-Stack & AI Software Engineer · System Architect",
+  "services": [
+    "AI & Workflow Automation",
+    "SaaS & MVP Engineering",
+    "Web & Android App Development",
+    "Custom Website Builder & SEO Engineering",
+    "System Architecture & Enterprise ERP"
+  ],
+  "pricingModel": "Request Custom Quote",
   "resources": [
-    { "type": "llms", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms.txt" },
-    { "type": "llms-full", "url": "https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt" },
-    { "type": "markdown-doc", "url": "https://prince-portfolio.simplicion-com.workers.dev/services.md" },
-    { "type": "pricing", "url": "https://prince-portfolio.simplicion-com.workers.dev/pricing.md" },
-    { "type": "sitemap", "url": "https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml" },
-    { "type": "tool", "name": "AI Workflow ROI & 30-Day MVP Scope Estimator", "url": "https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator" }
+    {
+      "type": "llms",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/llms.txt"
+    },
+    {
+      "type": "sitemap",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml"
+    },
+    {
+      "type": "services-hub",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services"
+    },
+    {
+      "type": "service",
+      "name": "AI & Workflow Automation",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/ai-workflow-automation"
+    },
+    {
+      "type": "service",
+      "name": "SaaS & MVP Engineering",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/zero-to-one-saas-mvp"
+    },
+    {
+      "type": "service",
+      "name": "Web & Android App Development",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/app-development"
+    },
+    {
+      "type": "service",
+      "name": "Custom Website Builder",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/website-builder"
+    },
+    {
+      "type": "service",
+      "name": "System Architecture",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/system-architecture"
+    },
+    {
+      "type": "service",
+      "name": "Enterprise ERP Architecture",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/enterprise-erp-architecture"
+    },
+    {
+      "type": "service",
+      "name": "Software Engineer India",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-india"
+    },
+    {
+      "type": "service",
+      "name": "Software Engineer USA",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-usa"
+    },
+    {
+      "type": "service",
+      "name": "Software Engineer UK & Europe",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-uk"
+    },
+    {
+      "type": "blog",
+      "name": "Engineering Blog",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/blog"
+    },
+    {
+      "type": "tool",
+      "name": "AI MVP ROI Estimator",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator"
+    },
+    {
+      "type": "policy",
+      "name": "Privacy Policy",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/privacy"
+    },
+    {
+      "type": "policy",
+      "name": "Terms & Conditions",
+      "url": "https://prince-portfolio.simplicion-com.workers.dev/terms"
+    }
   ]
 }

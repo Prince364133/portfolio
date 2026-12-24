@@ -1,0 +1,14 @@
+name: Daily SEO Health Check
+on:
+  schedule:
+    - cron: '30 3 * * *' # 9:00 AM IST daily
+  workflow_dispatch:
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/daily-seo-check.mjs

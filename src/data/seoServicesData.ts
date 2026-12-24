@@ -171,9 +171,204 @@ export const princeServicePages: PrinceServicePage[] = [
       },
     ],
   },
+
+  {
+    slug: 'app-development',
+    titleTag: 'Web & Android App Developer | Prince Kumar (Software Engineer)',
+    metaDescription:
+      'Custom full-stack web and Android app development using React, Next.js, TypeScript, Node.js & Capacitor. Proven on Kridaz.com (1,000+ commits, v1.3.0 Android).',
+    eyebrow: 'Service 04 · Web & Mobile App Development',
+    h1: 'Custom Web & Android App Development Services',
+    heroSummary:
+      'Ship fast, reliable web apps and native Android apps from a single TypeScript codebase. From authentication and real-time APIs to Razorpay wallets and Play Store APK builds, everything is engineered for production.',
+    proofBadge: 'Kridaz v1.3.0 Android · Single Codebase',
+    capabilities: [
+      {
+        num: '01',
+        title: 'Cross-Platform Android via Capacitor',
+        detail:
+          'Deliver installable Android apps directly alongside your web app without maintaining two separate engineering teams.',
+      },
+      {
+        num: '02',
+        title: 'Real-Time APIs, Auth & Databases',
+        detail:
+          'Role-based access, secure JWT/OAuth sessions, MongoDB/PostgreSQL/Firestore schemas, and resilient Redis caching.',
+      },
+      {
+        num: '03',
+        title: 'Payments, Notifications & Production Ops',
+        detail:
+          'Razorpay/Stripe checkouts, push/WhatsApp alerts, automated CI/CD builds, and error monitoring baked in from day one.',
+      },
+    ],
+    relatedCaseSlugs: ['kridaz', 'eaoverseas', 'bms'],
+    techStack: ['React', 'Next.js', 'TypeScript', 'Capacitor Android', 'Node.js', 'MongoDB', 'Redis', 'Razorpay'],
+    faqs: [
+      {
+        q: 'How is pricing structured for custom app development?',
+        a: 'Every app scope is unique — click Request Custom Quote to share your core features, target platforms, and timeline.',
+      },
+      {
+        q: 'Can you turn my existing web app into an Android app?',
+        a: 'Yes. Using Capacitor with native bridges, I package responsive React/Next.js apps into production Android builds.',
+      },
+    ],
+  },
+  {
+    slug: 'website-builder',
+    titleTag: 'Custom Website Builder & Next.js Developer | Prince Kumar',
+    metaDescription:
+      'High-speed, SEO-ready custom business websites, SaaS marketing sites & conversion landing pages built with React, Vite, Next.js & Cloudflare.',
+    eyebrow: 'Service 05 · Custom Website Builder & Performance SEO',
+    h1: 'Custom Website Builder & High-Speed SEO Web Engineering',
+    heroSummary:
+      'Skip bloated page-builder templates that load slowly and fail to rank. I engineer custom, prerendered websites on React, Next.js, Vite, and Cloudflare Workers with clean HTML, structured data, and instant Core Web Vitals.',
+    proofBadge: 'Prerendered HTML · AI & Google Search Ready',
+    capabilities: [
+      {
+        num: '01',
+        title: 'Custom Brand & SaaS Websites',
+        detail:
+          'Tailored UI/UX systems, mobile-first layouts, interactive calculators, lead capture forms, and zero template bloat.',
+      },
+      {
+        num: '02',
+        title: 'Technical SEO & AI Crawler Readiness',
+        detail:
+          'Static prerendered HTML, JSON-LD schema, XML image sitemaps, llms.txt, canonical tags, and fast edge delivery.',
+      },
+      {
+        num: '03',
+        title: 'CMS, Forms & CRM Automation',
+        detail:
+          'Connect every website inquiry directly to WhatsApp, email, n8n workflows, HubSpot, or custom admin dashboards.',
+      },
+    ],
+    relatedCaseSlugs: ['eaoverseas', 'kridaz', 'hubsnap'],
+    techStack: ['React', 'Next.js', 'Vite', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers', 'JSON-LD SEO'],
+    faqs: [
+      {
+        q: 'Why choose a custom-built website over drag-and-drop builders?',
+        a: 'Custom prerendered sites load faster, avoid plugin vulnerabilities, score higher on mobile performance, and give full control over SEO and conversion flows.',
+      },
+    ],
+  },
+  {
+    slug: 'system-architecture',
+    titleTag: 'Software System Architect & Backend Engineer | Prince Kumar',
+    metaDescription:
+      'Production system architecture, scalable API design, RBAC security, caching, queues & cloud deployment led by Software Engineer Prince Kumar.',
+    eyebrow: 'Service 06 · Software System Architecture',
+    h1: 'Scalable Software System Architecture & Backend Design',
+    heroSummary:
+      'Good architecture prevents expensive rewrites as traffic and teams grow. I design modular monoliths, event-driven APIs, multi-tenant SaaS databases, RBAC permissions, and resilient failover infrastructure.',
+    proofBadge: '40+ Module Architecture · Redis Failover',
+    capabilities: [
+      {
+        num: '01',
+        title: 'Database Modeling & Multi-Tenant Design',
+        detail:
+          'Normalized SQL/Prisma or indexed NoSQL schemas built for predictable queries, audit trails, and safe scaling.',
+      },
+      {
+        num: '02',
+        title: 'Caching, Queues & Fault Tolerance',
+        detail:
+          'Redis caching with graceful fallback, idempotent webhooks, retry queues, and background worker orchestration.',
+      },
+      {
+        num: '03',
+        title: 'Codebase Audits & Architecture Reviews',
+        detail:
+          'Audit existing engineering teams, identify security/performance bottlenecks, and deliver actionable migration blueprints.',
+      },
+    ],
+    relatedCaseSlugs: ['ims', 'infusionbi', 'kridaz'],
+    techStack: ['Node.js', 'TypeScript', 'Python', 'Prisma', 'PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'Cloudflare'],
+    faqs: [
+      {
+        q: 'Do you review existing codebases before rebuilding?',
+        a: 'Yes. Most engagements start with an architecture audit to preserve working modules and eliminate only the true bottlenecks.',
+      },
+    ],
+  },
+  {
+    slug: 'software-engineer-india',
+    titleTag: 'Software Engineer & AI Automation Architect in India | Prince Kumar',
+    metaDescription:
+      'Hire Prince Kumar (PrinceStackBuilder) — Software Engineer in India building AI automation, SaaS MVPs, web/Android apps, websites & scalable systems.',
+    eyebrow: 'India · Remote Software Engineer & Architect',
+    h1: 'Software Engineer, SaaS Builder & System Architect in India',
+    heroSummary:
+      'Direct senior engineering execution across India for startups, D2C brands, agencies, and enterprises needing AI automation, custom SaaS products, mobile apps, fast websites, or robust ERP systems.',
+    proofBadge: 'India · Direct Architect Execution',
+    capabilities: [
+      { num: '01', title: 'End-to-End Product Delivery', detail: 'Architecture, backend APIs, frontend UI, Android builds, and cloud deployment under one accountable engineer.' },
+      { num: '02', title: 'India Payment & Ops Ready', detail: 'Razorpay checkout, GST billing ledgers, WhatsApp automation, and multilingual (English/Hindi) product flows.' },
+      { num: '03', title: 'Request Custom Quote', detail: 'Transparent milestone scoping tailored to your exact MVP, automation, or enterprise roadmap.' },
+    ],
+    relatedCaseSlugs: ['eaoverseas', 'kridaz', 'ims'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'n8n', 'Capacitor', 'Cloudflare'],
+    faqs: [{ q: 'How do Indian startups engage you?', a: 'Share your product goal via Contact or email and receive a clear architecture scope and milestone quote.' }],
+  },
+  {
+    slug: 'software-engineer-usa',
+    titleTag: 'Software Engineer & SaaS Architect for US Startups | Prince Kumar',
+    metaDescription:
+      'Hire Prince Kumar (PrinceStackBuilder) for US startups — full-stack SaaS MVPs, n8n/AI automation, React/Android apps & scalable system architecture.',
+    eyebrow: 'United States · Remote Full-Stack & AI Engineer',
+    h1: 'Full-Stack Software Engineer & AI Architect for US Startups',
+    heroSummary:
+      'Work directly with a hands-on systems architect shipping production Next.js SaaS apps, AI/n8n workflow automation, custom websites, and clean backend APIs for US founders and product teams.',
+    proofBadge: 'USA · Remote Async Engineering',
+    capabilities: [
+      { num: '01', title: 'Rapid Zero-to-One MVP Shipping', detail: '30-day concept-to-v1 architecture track record with clean TypeScript codebases you own 100%.' },
+      { num: '02', title: 'AI Pipelines & Automation', detail: 'Gemini/OpenAI structured workflows, RAG pipelines, n8n webhooks, and automated media processing.' },
+      { num: '03', title: 'Direct Senior Communication', detail: 'Async written specs, architecture diagrams, Loom walkthroughs, and milestone-based delivery.' },
+    ],
+    relatedCaseSlugs: ['hubsnap', 'eaoverseas', 'kridaz'],
+    techStack: ['TypeScript', 'Next.js', 'Node.js', 'Python', 'OpenAI/Gemini', 'n8n', 'PostgreSQL', 'Redis'],
+    faqs: [{ q: 'How do we get started from the US?', a: 'Send a brief through Contact to schedule a scoping review and receive a custom milestone quote.' }],
+  },
+  {
+    slug: 'software-engineer-uk',
+    titleTag: 'Software Engineer & System Architect for UK & EU | Prince Kumar',
+    metaDescription:
+      'Remote Software Engineer Prince Kumar (PrinceStackBuilder) helping UK & European businesses build SaaS platforms, AI automation, apps & websites.',
+    eyebrow: 'United Kingdom & Europe · Remote Systems Engineer',
+    h1: 'Software Engineer & System Architect for UK & European Teams',
+    heroSummary:
+      'Clean, maintainable full-stack engineering for UK and European businesses — covering AI workflow automation, custom SaaS MVPs, web & Android apps, SEO-ready websites, and scalable backend architecture.',
+    proofBadge: 'UK & EU · Overlap Hours Available',
+    capabilities: [
+      { num: '01', title: 'Security & RBAC First', detail: 'Role-based access controls, audit logging, and clean data-minimization architecture.' },
+      { num: '02', title: 'Modern Web & Mobile Stack', detail: 'React, Next.js, TypeScript, Capacitor Android, and Cloudflare edge deployment.' },
+      { num: '03', title: 'Custom Quote Engagements', detail: 'Scoped cleanly per milestone with full repository ownership and documentation.' },
+    ],
+    relatedCaseSlugs: ['ims', 'infusionbi', 'eaoverseas'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL', 'Redis', 'Cloudflare'],
+    faqs: [{ q: 'Do you support UK/EU working hours?', a: 'Yes — strong IST/GMT/CET overlap for standups, architecture reviews, and rapid iteration.' }],
+  },
 ];
 
 export const princeSeoRouteMeta: Record<string, { title: string; description: string }> = {
+  '/services': {
+    title: 'Software Engineering Services — Automation, SaaS, Apps, Websites & Architecture | Prince Kumar',
+    description: 'Explore custom engineering services by Prince Kumar (PrinceStackBuilder): AI & n8n Automation, SaaS MVPs, Web/Android Apps, Custom Website Builder & System Architecture. Request a custom quote.',
+  },
+  '/blog': {
+    title: 'Software Engineering Blog — AI Automation, SaaS & System Architecture | Prince Kumar',
+    description: 'Technical engineering guides by Prince Kumar (PrinceStackBuilder) on n8n AI pipelines, 30-day SaaS MVPs, Capacitor Android apps, custom SEO websites & startup architecture.',
+  },
+  '/privacy': {
+    title: 'Privacy Policy | PrinceStackBuilder (Prince Kumar)',
+    description: 'Privacy policy for PrinceStackBuilder software engineering portfolio and project inquiry forms.',
+  },
+  '/terms': {
+    title: 'Terms & Conditions | PrinceStackBuilder (Prince Kumar)',
+    description: 'Terms and conditions for consulting, software development, and architecture engagements with Prince Kumar.',
+  },
   '/': {
     title: 'PrinceStackBuilder — Prince Kumar | Full-Stack & AI Engineer',
     description:

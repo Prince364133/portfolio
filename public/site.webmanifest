@@ -1,15 +1,20 @@
 {
-  "name": "PrinceStackBuilder",
+  "name": "PrinceStackBuilder — Prince Kumar | Software Engineer",
   "short_name": "PrinceStack",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0705",
-  "theme_color": "#0a0705",
+  "theme_color": "#ff7a18",
   "icons": [
     {
-      "src": "/media/prince-portrait.webp",
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
       "sizes": "512x512",
-      "type": "image/webp"
+      "type": "image/png"
     }
   ]
 }

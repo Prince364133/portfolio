@@ -1,4 +1,5 @@
 import { caseStudies, princeProfile } from '../data/princePortfolioData';
+import { princeArticles } from '../data/princeArticlesData';
 import {
   PRINCE_SITE_URL,
   princeArchitectureGuide,
@@ -25,7 +26,7 @@ const personNode = {
   description:
     'Full-stack and AI software engineer who architects, builds, and ships production-grade software, SaaS platforms, and automation systems fast.',
   url: `${PRINCE_SITE_URL}/`,
-  image: `${PRINCE_SITE_URL}/media/prince-portrait.webp`,
+  image: `${PRINCE_SITE_URL}/media/prince-avatar-600.jpg`,
   email: `mailto:${princeProfile.email}`,
   telephone: princeProfile.phone,
   sameAs: Array.from(
@@ -41,10 +42,52 @@ const personNode = {
     'Production Deployment',
     'Next.js & TypeScript',
     'n8n Automation Pipelines',
+    'Web & Android App Development',
+    'Custom Website Builder & Next.js SEO',
+    'Enterprise ERP & RBAC Architecture',
+    'Capacitor Cross-Platform Apps',
   ],
 };
 
 export function resolvePrinceRouteMeta(route: string): ResolvedPrinceSeo {
+  const cleanEarly = route === '/' ? '/' : route.replace(/\/+$/, '');
+  if (cleanEarly.startsWith('/blog/')) {
+    const slug = cleanEarly.slice('/blog/'.length);
+    const art = princeArticles.find((a) => a.slug === slug);
+    if (art) {
+      const canonical = `${PRINCE_SITE_URL}/blog/${art.slug}`;
+      return {
+        title: art.titleTag,
+        description: art.metaDescription,
+        canonical,
+        ogType: 'article',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            personNode,
+            {
+              '@type': 'Article',
+              headline: art.h1,
+              description: art.metaDescription,
+              author: { '@id': `${PRINCE_SITE_URL}/#person` },
+              dateModified: art.updatedDate,
+              datePublished: art.updatedDate,
+              mainEntityOfPage: canonical,
+              image: `${PRINCE_SITE_URL}/media/prince-avatar-600.jpg`,
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRINCE_SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: `${PRINCE_SITE_URL}/blog` },
+                { '@type': 'ListItem', position: 3, name: art.h1, item: canonical },
+              ],
+            },
+          ],
+        },
+      };
+    }
+  }
   const clean = route === '/' ? '/' : route.replace(/\/+$/, '');
 
   if (princeSeoRouteMeta[clean]) {

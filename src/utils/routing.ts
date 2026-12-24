@@ -1,4 +1,5 @@
 import { caseStudies } from '../data/princePortfolioData';
+import { princeArticles } from '../data/princeArticlesData';
 import {
   princeArchitectureGuide,
   princeComparisonPage,
@@ -22,7 +23,7 @@ export function normalizeRouteTarget(target: string): string {
   if (target.startsWith('#')) {
     const clean = target.replace(/^#\/?/, '').split('/')[0].trim().toLowerCase();
     if (!clean || clean === 'home') return '/';
-    if (['about', 'work', 'contact', 'resume'].includes(clean)) return `/${clean}`;
+    if (['about', 'work', 'contact', 'resume', 'services', 'blog', 'privacy', 'terms'].includes(clean)) return `/${clean}`;
     if (caseStudies.some((c) => c.slug === clean)) return `/work/${clean}`;
     return '/';
   }
@@ -36,7 +37,7 @@ export function normalizeRouteTarget(target: string): string {
 
   const seg = path.replace(/^\/+/, '').toLowerCase();
   if (!seg || seg === 'home') return '/';
-  if (['about', 'work', 'contact', 'resume'].includes(seg)) return `/${seg}`;
+  if (['about', 'work', 'contact', 'resume', 'services', 'blog', 'privacy', 'terms'].includes(seg)) return `/${seg}`;
   if (caseStudies.some((c) => c.slug === seg)) return `/work/${seg}`;
   if (path.startsWith('/work/')) {
     const slug = path.slice('/work/'.length).toLowerCase();
@@ -53,6 +54,10 @@ export function normalizeRouteTarget(target: string): string {
     if (princeRolePages.some((r) => r.slug === slug)) return `/roles/${slug}`;
   }
   if (path === '/tools/ai-mvp-roi-estimator') return path;
+  if (path.startsWith('/blog/')) {
+    const slug = path.slice('/blog/'.length).toLowerCase();
+    if (princeArticles.some((a) => a.slug === slug)) return `/blog/${slug}`;
+  }
 
   return '/';
 }

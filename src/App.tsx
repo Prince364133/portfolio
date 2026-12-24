@@ -7,11 +7,15 @@ import { ContactView } from './components/portfolio/ContactView';
 import { CaseStudyView } from './components/portfolio/CaseStudyView';
 import { ResumeView } from './components/portfolio/ResumeView';
 import { ServiceView } from './components/portfolio/ServiceView';
+import { ServicesHubView } from './components/portfolio/ServicesHubView';
+import { ArticlesView } from './components/portfolio/ArticlesView';
+import { LegalView } from './components/portfolio/LegalView';
 import { PrinceToolView } from './components/portfolio/PrinceToolView';
 import { PrinceGuideCompareView } from './components/portfolio/PrinceGuideCompareView';
 import { Footer } from './components/portfolio/Footer';
 import { Dock } from './components/portfolio/Dock';
 import { caseStudies } from './data/princePortfolioData';
+import { princeArticles } from './data/princeArticlesData';
 import {
   princeArchitectureGuide,
   princeComparisonPage,
@@ -114,6 +118,7 @@ export const App: React.FC = () => {
 
   const activeCaseStudy = caseStudies.find((c) => `/work/${c.slug}` === currentRoute);
   const activeService = princeServicePages.find((s) => `/services/${s.slug}` === currentRoute);
+  const activeArticle = princeArticles.find((ar) => `/blog/${ar.slug}` === currentRoute);
   const isTool = currentRoute === '/tools/ai-mvp-roi-estimator';
   const isGuide = currentRoute === `/guides/${princeArchitectureGuide.slug}`;
   const isCompare = currentRoute === `/compare/${princeComparisonPage.slug}`;
@@ -128,6 +133,11 @@ export const App: React.FC = () => {
       {currentRoute === '/work' && <WorkView onNavigate={navigate} />}
       {currentRoute === '/contact' && <ContactView />}
       {currentRoute === '/resume' && <ResumeView onNavigate={navigate} />}
+      {currentRoute === '/services' && <ServicesHubView withBase={withBase} onNavigate={navigate} />}
+      {currentRoute === '/blog' && <ArticlesView withBase={withBase} onNavigate={navigate} />}
+      {activeArticle && <ArticlesView slug={activeArticle.slug} withBase={withBase} onNavigate={navigate} />}
+      {currentRoute === '/privacy' && <LegalView mode="privacy" withBase={withBase} onNavigate={navigate} />}
+      {currentRoute === '/terms' && <LegalView mode="terms" withBase={withBase} onNavigate={navigate} />}
       {activeCaseStudy && <CaseStudyView study={activeCaseStudy} onNavigate={navigate} />}
       {activeService && (
         <ServiceView slug={activeService.slug} withBase={withBase} onNavigate={navigate} />

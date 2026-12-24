@@ -37,6 +37,7 @@ async function run() {
     princeComparisonPage,
     princeRolePages,
   } = await viteServer.ssrLoadModule('/src/data/seoServicesData.ts');
+  const { princeArticles } = await viteServer.ssrLoadModule('/src/data/princeArticlesData.ts');
   const { resolvePrinceRouteMeta } = await viteServer.ssrLoadModule('/src/utils/seoHead.ts');
   await viteServer.close();
 
@@ -185,9 +186,43 @@ async function run() {
     })),
   ];
 
+  routeDefs.push(
+    {
+      path: '/services',
+      bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5efe8"><h1>Software Engineering Services — Automation, SaaS, Apps, Websites &amp; System Architecture</h1><p>Direct senior execution by Prince Kumar (PrinceStackBuilder). Request a custom quote.</p><ul>${princeServicePages.map((s) => `<li><a href="/services/${s.slug}" style="color:#ff7a3d">${escapeHtml(s.h1)}</a></li>`).join('')}</ul></main>`,
+    },
+    {
+      path: '/blog',
+      bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5efe8"><h1>Software Engineering Blog — Prince Kumar</h1><ul>${princeArticles.map((a) => `<li><a href="/blog/${a.slug}" style="color:#ff7a3d">${escapeHtml(a.h1)}</a> — ${escapeHtml(a.directAnswer)}</li>`).join('')}</ul></main>`,
+    },
+    ...princeArticles.map((a) => ({
+      path: `/blog/${a.slug}`,
+      markdown: `# ${a.h1}\n\n${a.directAnswer}\n\n${a.sections.map((sec) => `## ${sec.heading}\n${sec.paragraphs.join('\n')}`).join('\n\n')}\n`,
+      bodyHtml: `<article style="max-width:860px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5efe8"><h1>${escapeHtml(a.h1)}</h1><p><strong>Quick Answer:</strong> ${escapeHtml(a.directAnswer)}</p>${a.sections.map((sec) => `<h2>${escapeHtml(sec.heading)}</h2>${sec.paragraphs.map((par) => `<p>${escapeHtml(par)}</p>`).join('')}`).join('')}</article>`,
+    })),
+    {
+      path: '/privacy',
+      bodyHtml: `<main style="max-width:780px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5efe8"><h1>Privacy Policy — PrinceStackBuilder</h1><p>We collect only voluntary project inquiry details and never sell personal data.</p></main>`,
+    },
+    {
+      path: '/terms',
+      bodyHtml: `<main style="max-width:780px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5efe8"><h1>Terms &amp; Conditions — PrinceStackBuilder</h1><p>All software engineering engagements are scoped via custom quote. Clients own custom application code upon milestone completion.</p></main>`,
+    },
+  );
+
+  const hreflangSet = new Set(['/', '/services/software-engineer-india', '/services/software-engineer-usa', '/services/software-engineer-uk']);
+
   for (const r of routeDefs) {
     const meta = resolvePrinceRouteMeta(r.path);
     const mdHref = r.path === '/' ? '/services.md' : `${r.path}.md`;
+    const hreflangBlock = hreflangSet.has(r.path)
+      ? [
+          `<link rel="alternate" hreflang="x-default" href="${PRINCE_SITE_URL}/" />`,
+          `<link rel="alternate" hreflang="en-IN" href="${PRINCE_SITE_URL}/services/software-engineer-india" />`,
+          `<link rel="alternate" hreflang="en-US" href="${PRINCE_SITE_URL}/services/software-engineer-usa" />`,
+          `<link rel="alternate" hreflang="en-GB" href="${PRINCE_SITE_URL}/services/software-engineer-uk" />`,
+        ].join('\n  ')
+      : '';
     const jsonLdTag = `<script id="prince-jsonld" type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`;
     const mdLinkTag = `<link rel="alternate" type="text/markdown" href="${mdHref}" />`;
 
@@ -213,7 +248,7 @@ async function run() {
         /<meta\s+property="og:url"[\s\S]*?\/>/i,
         `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`
       )
-      .replace('</head>', `  ${mdLinkTag}\n  ${jsonLdTag}\n  </head>`)
+      .replace('</head>', `  ${mdLinkTag}\n  ${hreflangBlock}\n  ${jsonLdTag}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${r.bodyHtml}</div>`);
 
     if (r.path === '/') {
@@ -251,7 +286,7 @@ async function run() {
 `;
   fs.writeFileSync(path.join(distDir, '404.html'), html404, 'utf8');
 
-  const today = '2026-12-23';
+  const today = new Date().toISOString().slice(0, 10);
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routeDefs

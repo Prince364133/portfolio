@@ -1,40 +1,33 @@
-# PrinceStackBuilder — Prince Kumar | Full-Stack & AI Software Engineer
+# Prince Kumar (PrinceStackBuilder · @PrinceStackEng)
 
-> Official portfolio & engineering brand (`PrinceStackBuilder` / `Prince Stack Builder`) of Prince Kumar. Builds production AI automation pipelines (n8n, Gemini, RAG), zero-to-one SaaS & Android apps, and 40+ module enterprise ERPs. Leading engineering at Saavik Solutions Inc. in Delhi, India (28+ platforms shipped since 2023).
+> Prince Kumar (PrinceStackBuilder) is a Full-Stack & AI Software Engineer and System Architect who designs, builds, and ships AI & n8n workflow automation, SaaS MVPs, Web & Android apps (Capacitor), custom SEO-ready websites, and scalable enterprise ERP systems.
 
 ## Core Pages
-- [Home](https://prince-portfolio.simplicion-com.workers.dev/): Overview, capabilities, featured platforms, and client testimonials
-- [About & Venture History](https://prince-portfolio.simplicion-com.workers.dev/about): Career track across Saavik Solutions Inc., corporate & founding roles
-- [Work & Case Studies](https://prince-portfolio.simplicion-com.workers.dev/work): All 28 platforms, 9 case studies, and 3 leadership playbooks
-- [Resume](https://prince-portfolio.simplicion-com.workers.dev/resume): Executive CV & full technology stack
-- [Contact](https://prince-portfolio.simplicion-com.workers.dev/contact): Direct Email & WhatsApp engagement channels
-- [Services Spec (Markdown)](https://prince-portfolio.simplicion-com.workers.dev/services.md)
-- [Engagement Models & Pricing](https://prince-portfolio.simplicion-com.workers.dev/pricing.md)
-- [AI Catalog JSON](https://prince-portfolio.simplicion-com.workers.dev/.well-known/ai-catalog.json)
-- [Full Site Context](https://prince-portfolio.simplicion-com.workers.dev/llms-full.txt)
+- [Home](https://prince-portfolio.simplicion-com.workers.dev/): Portfolio, shipped systems & Services showcase
+- [Services Hub](https://prince-portfolio.simplicion-com.workers.dev/services): Automation, SaaS, Apps, Websites & System Architecture (Request Custom Quote)
+- [About](https://prince-portfolio.simplicion-com.workers.dev/about) | [Work](https://prince-portfolio.simplicion-com.workers.dev/work) | [Resume](https://prince-portfolio.simplicion-com.workers.dev/resume) | [Contact](https://prince-portfolio.simplicion-com.workers.dev/contact)
 
-## Architecture Guides, Comparisons & Role Profiles
-- [30-Day Zero-to-One SaaS & AI Architecture Checklist](https://prince-portfolio.simplicion-com.workers.dev/guides/zero-to-one-saas-ai-architecture-checklist)
-- [Fractional Head of Engineering vs Dev Agency](https://prince-portfolio.simplicion-com.workers.dev/compare/fractional-head-of-engineering-vs-dev-agency)
-- [AI & n8n Automation Engineer (India / Remote)](https://prince-portfolio.simplicion-com.workers.dev/roles/ai-automation-engineer-india)
-- [Full-Stack Next.js & TypeScript Systems Architect](https://prince-portfolio.simplicion-com.workers.dev/roles/full-stack-nextjs-architect-india)
-
-## Architecture Services & Tools
-- [AI & n8n Workflow Automation](https://prince-portfolio.simplicion-com.workers.dev/services/ai-workflow-automation)
+## Engineering Services
+- [AI & Workflow Automation (n8n, Gemini, RAG)](https://prince-portfolio.simplicion-com.workers.dev/services/ai-workflow-automation)
 - [Zero-to-One SaaS & MVP Engineering](https://prince-portfolio.simplicion-com.workers.dev/services/zero-to-one-saas-mvp)
-- [Enterprise ERP & 40+ Module IMS](https://prince-portfolio.simplicion-com.workers.dev/services/enterprise-erp-architecture)
-- [Fractional Head of Engineering & Team Audits](https://prince-portfolio.simplicion-com.workers.dev/services/fractional-engineering-leadership)
-- [AI Workflow ROI & 30-Day MVP Scope Estimator](https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator)
+- [Web & Android App Development (Capacitor)](https://prince-portfolio.simplicion-com.workers.dev/services/app-development)
+- [Custom Website Builder & Next.js SEO](https://prince-portfolio.simplicion-com.workers.dev/services/website-builder)
+- [Software System Architecture & APIs](https://prince-portfolio.simplicion-com.workers.dev/services/system-architecture)
+- [Enterprise ERP & 40+ Module Suites](https://prince-portfolio.simplicion-com.workers.dev/services/enterprise-erp-architecture)
+- [Software Engineer India](https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-india)
+- [Software Engineer USA](https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-usa)
+- [Software Engineer UK & Europe](https://prince-portfolio.simplicion-com.workers.dev/services/software-engineer-uk)
 
-## Featured Case Studies
-- [Kridaz.com — Sports Tech & AI SEO Platform](https://prince-portfolio.simplicion-com.workers.dev/work/kridaz)
-- [EA Overseas — Concept to v1 in 30 Days](https://prince-portfolio.simplicion-com.workers.dev/work/eaoverseas)
-- [Hubsnap — AI Creator OS](https://prince-portfolio.simplicion-com.workers.dev/work/hubsnap)
-- [IMS — 40+ Module Enterprise Management Suite](https://prince-portfolio.simplicion-com.workers.dev/work/ims)
+## Engineering Blog & Guides
+- [Blog Hub](https://prince-portfolio.simplicion-com.workers.dev/blog)
+- [Production AI & n8n Workflow Automation Guide](https://prince-portfolio.simplicion-com.workers.dev/blog/ai-workflow-automation-n8n-production-guide)
+- [Zero-to-One SaaS MVP Architecture in 30 Days](https://prince-portfolio.simplicion-com.workers.dev/blog/zero-to-one-saas-mvp-architecture-30-days)
+- [React & Capacitor Android App Development Guide](https://prince-portfolio.simplicion-com.workers.dev/blog/react-capacitor-android-app-development-guide)
+- [Custom Website Builder vs Templates for SEO](https://prince-portfolio.simplicion-com.workers.dev/blog/custom-website-builder-vs-templates-seo)
+- [Startup System Architecture Checklist](https://prince-portfolio.simplicion-com.workers.dev/blog/startup-system-architecture-checklist)
+- [Custom Enterprise ERP vs Off-the-Shelf Software](https://prince-portfolio.simplicion-com.workers.dev/blog/enterprise-erp-vs-off-the-shelf-software)
 
-## Contact & Brand Identity
-- Brand: PrinceStackBuilder (planned custom domain: https://princestackbuilder.com/)
-- Email: princegupta3641@gmail.com
-- Phone / WhatsApp: +91-6205170591 (https://wa.me/916205170591)
-- GitHub: https://github.com/Prince364133
-- LinkedIn: https://linkedin.com/in/prince-kumar-055950398
+## Free Tool & Legal
+- [AI Workflow ROI & MVP Scope Estimator](https://prince-portfolio.simplicion-com.workers.dev/tools/ai-mvp-roi-estimator)
+- [Privacy Policy](https://prince-portfolio.simplicion-com.workers.dev/privacy) | [Terms & Conditions](https://prince-portfolio.simplicion-com.workers.dev/terms)
+- [AI Catalog JSON](https://prince-portfolio.simplicion-com.workers.dev/.well-known/ai-catalog.json) | [Sitemap](https://prince-portfolio.simplicion-com.workers.dev/sitemap.xml)

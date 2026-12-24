@@ -256,7 +256,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © 2026 {princeProfile.brandName} ({princeProfile.fullName})
           </span>
           <span>
-            Built with systems &amp; AI · <a href={withBase('/llms.txt')}>llms.txt</a> ·{' '}
+            Built with systems &amp; AI · <a href={withBase('/services')} onClick={(e) => { e.preventDefault(); onNavigate('/services'); }}>Services</a> · <a href={withBase('/blog')} onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }}>Blog</a> · <a href={withBase('/privacy')} onClick={(e) => { e.preventDefault(); onNavigate('/privacy'); }}>Privacy</a> · <a href={withBase('/terms')} onClick={(e) => { e.preventDefault(); onNavigate('/terms'); }}>Terms</a> · <a href={withBase('/llms.txt')}>llms.txt</a> ·{' '}
             <a href={withBase('/pricing.md')}>pricing.md</a> ·{' '}
             <a href={withBase('/sitemap.xml')}>sitemap.xml</a>
           </span>

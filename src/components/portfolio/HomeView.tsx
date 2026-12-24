@@ -565,6 +565,70 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      
+      {/* ENGINEERING SERVICES — AUTOMATION, SAAS, APPS, WEBSITES & SYSTEM ARCHITECTURE */}
+      <section id="engineering-services" style={{ paddingTop: '60px', paddingBottom: '60px' }}>
+        <div className="wrap">
+          <div className="eyebrow rv" style={{ marginBottom: '16px' }}>
+            Services · Software Engineer &amp; System Architect
+          </div>
+          <h2 className="title rv">
+            What I build &amp; <em>ship end-to-end.</em>
+          </h2>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+              gap: '16px',
+              marginTop: '28px',
+            }}
+          >
+            {[
+              { slug: 'ai-workflow-automation', tag: '01 · Automation', title: 'AI & Workflow Automation', desc: 'n8n orchestration, Gemini/OpenAI pipelines, RAG & WhatsApp automation.' },
+              { slug: 'zero-to-one-saas-mvp', tag: '02 · SaaS', title: 'SaaS & MVP Engineering', desc: '30-day concept-to-v1 SaaS web apps, auth, billing & multi-tenant DBs.' },
+              { slug: 'app-development', tag: '03 · Apps', title: 'Web & Android App Builder', desc: 'Single-codebase React/TypeScript web apps & Capacitor Android builds.' },
+              { slug: 'website-builder', tag: '04 · Websites', title: 'Custom Website Builder', desc: 'High-speed, prerendered Next.js/Vite sites built for Google & AI Search.' },
+              { slug: 'system-architecture', tag: '05 · Architecture', title: 'System Architecture & ERP', desc: 'Scalable APIs, RBAC, 40+ module ERPs, Redis failover & code audits.' },
+            ].map((sv) => (
+              <a
+                key={sv.slug}
+                href={withBase(`/services/${sv.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/services/${sv.slug}`);
+                }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  padding: '20px',
+                  borderRadius: '18px',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'rgba(255,255,255,0.03)',
+                  color: 'inherit',
+                  textDecoration: 'none',
+                }}
+              >
+                <span className="tagm" style={{ color: 'var(--accent)' }}>{sv.tag}</span>
+                <h3 style={{ margin: 0, fontSize: '18px', lineHeight: 1.25 }}>{sv.title}</h3>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--t2)', lineHeight: 1.5, flex: 1 }}>{sv.desc}</p>
+                <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--accent)', marginTop: '6px' }}>
+                  Request Custom Quote →
+                </span>
+              </a>
+            ))}
+          </div>
+          <div style={{ marginTop: '22px', display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '13.5px', fontWeight: 600 }}>
+            <a href={withBase('/services')} onClick={(e) => { e.preventDefault(); onNavigate('/services'); }} style={{ color: 'var(--accent)' }}>
+              Explore All Services →
+            </a>
+            <a href={withBase('/blog')} onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} style={{ color: 'var(--t2)' }}>
+              Read Engineering Guides →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* TESTIMONIALS */}
       <section style={{ paddingTop: '60px', paddingBottom: '70px' }}>
         <div className="wrap">
